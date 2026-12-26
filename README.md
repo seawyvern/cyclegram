@@ -93,6 +93,7 @@ the examples are:
 | `ID` | Instruction decode |
 | `RN` | Register rename |
 | `IS` | Issue: in the issue queue, until it is selected to execute |
+| `RR` | Register read |
 | `EX` | Execute |
 | `ME` | Memory access |
 | `WB` | Write back |
