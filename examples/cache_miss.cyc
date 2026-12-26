@@ -1,10 +1,8 @@
-title  A load that misses in a blocking data cache
-cycle  1  2  3  4  5  ~  104  105  106  107
+title  A load that misses in the data cache
+cycle  1  2  3  4  5  ~  104  105
 
 pipe
   lw         "lw  x1, 0(x2)"    IF ID EX ME ME ~  ME   WB
-  add        "add x3, x4, x5"   .  IF ID EX EX ~  EX   ME   WB
-  sub        "sub x6, x7, x8"   .  .  IF ID ID ~  ID   EX   ME   WB
 
 wave
   clk        clock

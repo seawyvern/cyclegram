@@ -138,17 +138,16 @@ function grid(columns: Column[], edges: number[], top: number, bottom: number): 
 }
 
 function gapMarks(columns: Column[], edges: number[], top: number, bottom: number): string[] {
+  // Whole waves of about 12, so that they end at the bottom.
+  const count = Math.round((bottom - top) / 12);
+  const half = (bottom - top) / count / 2;
   return columns.flatMap((column, index) => {
     if (!column.isGap) {
       return [];
     }
     const x = center(edges, index);
     const wave = (offset: number): string => {
-      let path = `M${num(x + offset)} ${top}`;
-      for (let y = top; y + 12 <= bottom; y += 12) {
-        path += `q3 3 0 6t0 6`;
-      }
-      return path;
+      return `M${num(x + offset)} ${top}` + `q3 ${num(half / 2)} 0 ${num(half)}t0 ${num(half)}`.repeat(count);
     };
     return [
       `<path d="${wave(0)}" fill="none" stroke="#ffffff" stroke-width="7"/>`,

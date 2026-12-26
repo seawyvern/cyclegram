@@ -1,37 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="359" height="250" viewBox="0 0 359 250" role="img" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="250" viewBox="0 0 410 250" role="img" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">
 <title>valid / ready handshake</title>
 <defs><marker id="cyclegram-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.5L8 4L0 7.5z" fill="#c2321f"/></marker></defs>
-<rect width="359" height="250" fill="#ffffff"/>
+<rect width="410" height="250" fill="#ffffff"/>
 <text x="12" y="23.2" fill="#1f2933" font-weight="bold" font-size="14">valid / ready handshake</text>
-<line x1="118.9" y1="58" x2="118.9" y2="238" stroke="#e4e8ec"/>
-<line x1="156.9" y1="58" x2="156.9" y2="238" stroke="#e4e8ec"/>
-<line x1="194.9" y1="58" x2="194.9" y2="238" stroke="#e4e8ec"/>
-<line x1="232.9" y1="58" x2="232.9" y2="238" stroke="#e4e8ec"/>
-<line x1="270.9" y1="58" x2="270.9" y2="238" stroke="#e4e8ec"/>
-<line x1="308.9" y1="58" x2="308.9" y2="238" stroke="#e4e8ec"/>
-<line x1="346.9" y1="58" x2="346.9" y2="238" stroke="#e4e8ec"/>
-<text x="137.9" y="52.2" fill="#66727f" text-anchor="middle">1</text>
-<text x="175.9" y="52.2" fill="#66727f" text-anchor="middle">2</text>
-<text x="213.9" y="52.2" fill="#66727f" text-anchor="middle">3</text>
-<text x="251.9" y="52.2" fill="#66727f" text-anchor="middle">4</text>
-<text x="289.9" y="52.2" fill="#66727f" text-anchor="middle">5</text>
-<text x="327.9" y="52.2" fill="#66727f" text-anchor="middle">6</text>
+<line x1="170" y1="58" x2="170" y2="238" stroke="#e4e8ec"/>
+<line x1="208" y1="58" x2="208" y2="238" stroke="#e4e8ec"/>
+<line x1="246" y1="58" x2="246" y2="238" stroke="#e4e8ec"/>
+<line x1="284" y1="58" x2="284" y2="238" stroke="#e4e8ec"/>
+<line x1="322" y1="58" x2="322" y2="238" stroke="#e4e8ec"/>
+<line x1="360" y1="58" x2="360" y2="238" stroke="#e4e8ec"/>
+<line x1="398" y1="58" x2="398" y2="238" stroke="#e4e8ec"/>
+<text x="189" y="52.2" fill="#66727f" text-anchor="middle">1</text>
+<text x="227" y="52.2" fill="#66727f" text-anchor="middle">2</text>
+<text x="265" y="52.2" fill="#66727f" text-anchor="middle">3</text>
+<text x="303" y="52.2" fill="#66727f" text-anchor="middle">4</text>
+<text x="341" y="52.2" fill="#66727f" text-anchor="middle">5</text>
+<text x="379" y="52.2" fill="#66727f" text-anchor="middle">6</text>
 <text x="12" y="204.2" fill="#1f2933" font-weight="bold">Transfers</text>
 <text x="12" y="86.2" fill="#1f2933">clk</text>
-<path d="M118.9 91V73H137.9V91H156.9V73H175.9V91H194.9V73H213.9V91H232.9V73H251.9V91H270.9V73H289.9V91H308.9V73H327.9V91H346.9" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M170 91V73H189V91H208V73H227V91H246V73H265V91H284V73H303V91H322V73H341V91H360V73H379V91H398" fill="none" stroke="#1f2933" stroke-width="1.5"/>
 <text x="12" y="114.2" fill="#1f2933">valid</text>
-<path d="M118.9 119H156.9M156.9 119V101H308.9M308.9 101V119H346.9" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M170 119H208M208 119V101H360M360 101V119H398" fill="none" stroke="#1f2933" stroke-width="1.5"/>
 <text x="12" y="142.2" fill="#1f2933">ready</text>
-<path d="M118.9 129H156.9M156.9 129V147H194.9M194.9 147V129H346.9" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M170 129H208M208 129V147H246M246 147V129H398" fill="none" stroke="#1f2933" stroke-width="1.5"/>
 <text x="12" y="170.2" fill="#1f2933">data</text>
-<path d="M118.9 166L122.9 157H152.9L156.9 166L152.9 175H122.9z" fill="#d9dee3" stroke="#1f2933"/>
-<path d="M156.9 166L160.9 157H228.9L232.9 166L228.9 175H160.9z" fill="#ffffff" stroke="#1f2933"/>
-<text x="194.9" y="170.2" fill="#1f2933" text-anchor="middle">A</text>
-<path d="M232.9 166L236.9 157H266.9L270.9 166L266.9 175H236.9z" fill="#ffffff" stroke="#1f2933"/>
-<text x="251.9" y="170.2" fill="#1f2933" text-anchor="middle">B</text>
-<path d="M270.9 166L274.9 157H304.9L308.9 166L304.9 175H274.9z" fill="#ffffff" stroke="#1f2933"/>
-<text x="289.9" y="170.2" fill="#1f2933" text-anchor="middle">C</text>
-<path d="M308.9 166L312.9 157H342.9L346.9 166L342.9 175H312.9z" fill="#d9dee3" stroke="#1f2933"/>
-<text x="12" y="228.2" fill="#1f2933">valid &amp; ready</text>
-<path d="M118.9 233H194.9M194.9 233V215H308.9M308.9 215V233H346.9" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M170 166L174 157H204L208 166L204 175H174z" fill="#d9dee3" stroke="#1f2933"/>
+<path d="M208 166L212 157H280L284 166L280 175H212z" fill="#ffffff" stroke="#1f2933"/>
+<text x="246" y="170.2" fill="#1f2933" text-anchor="middle">A</text>
+<path d="M284 166L288 157H318L322 166L318 175H288z" fill="#ffffff" stroke="#1f2933"/>
+<text x="303" y="170.2" fill="#1f2933" text-anchor="middle">B</text>
+<path d="M322 166L326 157H356L360 166L356 175H326z" fill="#ffffff" stroke="#1f2933"/>
+<text x="341" y="170.2" fill="#1f2933" text-anchor="middle">C</text>
+<path d="M360 166L364 157H394L398 166L394 175H364z" fill="#d9dee3" stroke="#1f2933"/>
+<text x="12" y="228.2" fill="#1f2933">fire = valid &amp; ready</text>
+<path d="M170 233H246M246 233V215H360M360 215V233H398" fill="none" stroke="#1f2933" stroke-width="1.5"/>
 </svg>

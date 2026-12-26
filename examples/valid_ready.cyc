@@ -7,4 +7,4 @@ wave
   data   x  A  A  B  C  x
 
 wave "Transfers"
-  fire   "valid & ready"   0  0  1  1  1  0
+  fire   "fire = valid & ready"   0  0  1  1  1  0
