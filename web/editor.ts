@@ -1,4 +1,5 @@
 import { CyclegramError, toSvg } from "../src/index.js";
+import { makeMovable } from "./divider.js";
 import { fromHash, toHash } from "./link.js";
 
 const FIRST_EXAMPLE = "load_use";
@@ -181,6 +182,7 @@ savePng.addEventListener("click", () => {
   toPng().then((png) => save(png, "diagram.png"), showFailure);
 });
 addEventListener("hashchange", loadFromLink);
+makeMovable(find("divider", HTMLElement));
 
 if (!loadFromLink()) {
   const draft = readDraft();
