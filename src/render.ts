@@ -293,9 +293,10 @@ function arrowShape({ from, to, label }: Arrow, layout: Layout): { path: string;
   const { edges } = layout;
   const direction = Math.sign(to.column - from.column);
   // It leaves near the end of a cycle and arrives near the start of a later one.
+  // In a single cycle it stays near the end, clear of the names of stages and the edge of a clock.
   const reach = (column: number): number => ((edges[column + 1] ?? 0) - (edges[column] ?? 0)) / 2 - ARROW_INSET;
-  const x0 = center(edges, from.column) + direction * reach(from.column);
-  const x1 = center(edges, to.column) - direction * reach(to.column);
+  const x0 = center(edges, from.column) + (direction === 0 ? 1 : direction) * reach(from.column);
+  const x1 = center(edges, to.column) - (direction === 0 ? -1 : direction) * reach(to.column);
   const isDown = to.row > from.row;
   const y0 = anchorY(from, isDown, layout);
   const y1 = anchorY(to, to.row < from.row, layout);
