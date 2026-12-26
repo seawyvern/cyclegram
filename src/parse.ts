@@ -196,14 +196,19 @@ function isRepeatedToEnd({ text }: Token): boolean {
 /** Reads `EX`, `EX*3` or `EX*`, which is a single cell until the number of columns is known. */
 function readCells(text: string, kind: SectionKind, line: number): Cell[] {
   const [, repeated, digits] = /^(.+)\*(\d*)$/.exec(text) ?? [];
+  const cell = readCell(repeated ?? text, kind);
+  // Else the * would silently become a part of the name.
+  if (cell.kind === "value" && /.\*\d*$/.test(cell.text)) {
+    throw new CyclegramError(line, `"${text}" must have a single * after everything else, as in EX*3 or EX!*3`);
+  }
   if (repeated === undefined) {
-    return [readCell(text, kind)];
+    return [cell];
   }
   const count = digits ? Number(digits) : 1;
   if (count < 1 || count > MAX_REPEATS) {
     throw new CyclegramError(line, `"${text}" must repeat a cell 1 to ${MAX_REPEATS} times`);
   }
-  return new Array<Cell>(count).fill(readCell(repeated, kind));
+  return new Array<Cell>(count).fill(cell);
 }
 
 function readCell(text: string, kind: SectionKind): Cell {
