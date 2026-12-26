@@ -54,14 +54,14 @@
 <text x="183.2" y="134.2" fill="#1f2933" text-anchor="middle">ID</text>
 <rect x="203.7" y="120" width="35" height="20" rx="3" fill="#cdebd0" stroke="#66727f"/>
 <text x="221.2" y="134.2" fill="#1f2933" text-anchor="middle">RN</text>
-<rect x="241.7" y="120" width="35" height="20" rx="3" fill="#e6e3b4" stroke="#66727f"/>
-<text x="259.2" y="134.2" fill="#1f2933" text-anchor="middle">IQ</text>
-<rect x="279.7" y="120" width="35" height="20" rx="3" fill="#e6e3b4" stroke="#66727f"/>
-<text x="297.2" y="134.2" fill="#1f2933" text-anchor="middle">IQ</text>
-<rect x="317.7" y="120" width="35" height="20" rx="3" fill="#e6e3b4" stroke="#66727f"/>
-<text x="335.2" y="134.2" fill="#1f2933" text-anchor="middle">IQ</text>
-<rect x="355.7" y="120" width="35" height="20" rx="3" fill="#e6e3b4" stroke="#66727f"/>
-<text x="373.2" y="134.2" fill="#1f2933" text-anchor="middle">IQ</text>
+<rect x="241.7" y="120" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="259.2" y="134.2" fill="#1f2933" text-anchor="middle">IS</text>
+<rect x="279.7" y="120" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="297.2" y="134.2" fill="#1f2933" text-anchor="middle">IS</text>
+<rect x="317.7" y="120" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="335.2" y="134.2" fill="#1f2933" text-anchor="middle">IS</text>
+<rect x="355.7" y="120" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="373.2" y="134.2" fill="#1f2933" text-anchor="middle">IS</text>
 <rect x="393.7" y="120" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
 <text x="411.2" y="134.2" fill="#1f2933" text-anchor="middle">IS</text>
 <rect x="431.7" y="120" width="35" height="20" rx="3" fill="#ded5f3" stroke="#66727f"/>
@@ -83,14 +83,14 @@
 <text x="297.2" y="162.2" fill="#1f2933" text-anchor="middle">EX</text>
 <rect x="317.7" y="148" width="35" height="20" rx="3" fill="#c8ebea" stroke="#66727f"/>
 <text x="335.2" y="162.2" fill="#1f2933" text-anchor="middle">WB</text>
-<rect x="355.7" y="148" width="35" height="20" rx="3" fill="#d5dbe3" stroke="#66727f"/>
-<text x="373.2" y="162.2" fill="#1f2933" text-anchor="middle">WT</text>
-<rect x="393.7" y="148" width="35" height="20" rx="3" fill="#d5dbe3" stroke="#66727f"/>
-<text x="411.2" y="162.2" fill="#1f2933" text-anchor="middle">WT</text>
-<rect x="431.7" y="148" width="35" height="20" rx="3" fill="#d5dbe3" stroke="#66727f"/>
-<text x="449.2" y="162.2" fill="#1f2933" text-anchor="middle">WT</text>
-<rect x="469.7" y="148" width="35" height="20" rx="3" fill="#d5dbe3" stroke="#66727f"/>
-<text x="487.2" y="162.2" fill="#1f2933" text-anchor="middle">WT</text>
+<rect x="355.7" y="148" width="35" height="20" rx="3" fill="#f3d9ec" stroke="#66727f"/>
+<text x="373.2" y="162.2" fill="#1f2933" text-anchor="middle">CM</text>
+<rect x="393.7" y="148" width="35" height="20" rx="3" fill="#f3d9ec" stroke="#66727f"/>
+<text x="411.2" y="162.2" fill="#1f2933" text-anchor="middle">CM</text>
+<rect x="431.7" y="148" width="35" height="20" rx="3" fill="#f3d9ec" stroke="#66727f"/>
+<text x="449.2" y="162.2" fill="#1f2933" text-anchor="middle">CM</text>
+<rect x="469.7" y="148" width="35" height="20" rx="3" fill="#f3d9ec" stroke="#66727f"/>
+<text x="487.2" y="162.2" fill="#1f2933" text-anchor="middle">CM</text>
 <rect x="507.7" y="148" width="35" height="20" rx="3" fill="#f3d9ec" stroke="#66727f"/>
 <text x="525.2" y="162.2" fill="#1f2933" text-anchor="middle">CM</text>
 <text x="12" y="200.2" fill="#1f2933">clk</text>

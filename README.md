@@ -81,6 +81,23 @@ A `wave` row needs a cell for every cycle, so that a forgotten one is noticed. A
 | [branch_mispredict.cyc](examples/branch_mispredict.cyc) | ![Branch misprediction](examples/branch_mispredict.svg) |
 | [out_of_order.cyc](examples/out_of_order.cyc) | ![Out-of-order execution](examples/out_of_order.svg) |
 
+A stage that repeats is one that the instruction stays in, because it has to wait
+or because the work takes several cycles. It leaves after the last one.
+
+Cyclegram does not know any stages: it draws the names that you write. Those in
+the examples are:
+
+| Stage | Meaning |
+|---|---|
+| `IF` | Instruction fetch |
+| `ID` | Instruction decode |
+| `RN` | Register rename |
+| `IS` | Issue: in the issue queue, until it is selected to execute |
+| `EX` | Execute |
+| `ME` | Memory access |
+| `WB` | Write back |
+| `CM` | Commit: in the reorder buffer, until all older instructions have committed |
+
 ## Development
 
 `npm test` runs the tests. `npm run examples` draws the examples again, which is

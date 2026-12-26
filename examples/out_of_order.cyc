@@ -1,14 +1,14 @@
 title  Out-of-order execution with an in-order commit
 
-# IQ waits in the issue queue. WT is done and waits for older instructions to commit.
+# add stays in IS until x1 is ready, sub in CM until the older instructions commit.
 pipe
   div    "div x1, x2, x3"   IF ID RN IS EX EX EX EX WB CM
-  add    "add x4, x1, x5"   IF ID RN IQ IQ IQ IQ IS EX WB CM
-  sub    "sub x6, x7, x8"   IF ID RN IS EX WB WT WT WT WT CM
+  add    "add x4, x1, x5"   IF ID RN IS IS IS IS IS EX WB CM
+  sub    "sub x6, x7, x8"   IF ID RN IS EX WB CM CM CM CM CM
 
 wave
   clk      clock
   wakeup   "wakeup x1"   0 0 0 0 0 0 1 0*
 
-wakeup@7 -> add.IS
+wakeup@7 -> add@8
 div@8 -> add.EX : bypass
