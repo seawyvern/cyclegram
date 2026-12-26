@@ -13,6 +13,7 @@
     "build": "tsc",
     "test": "npm run build && node --test test/*.test.mjs",
     "examples": "npm run build && for f in examples/*.cyc; do node dist/cli.js \"$f\" -o \"${f%.cyc}.svg\" || exit 1; done",
+    "site": "rm -rf site && tsc -p web && cp web/index.html site/ && cp web/style.css web/icon.svg site/web/ && cp -r examples site/",
     "prepack": "npm run build"
   },
   "devDependencies": {

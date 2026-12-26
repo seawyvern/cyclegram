@@ -27,6 +27,15 @@ test("the examples have the SVG that is next to them", () => {
   }
 });
 
+test("the README and the editor have all the examples", () => {
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  const editor = readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  for (const file of readdirSync(new URL("../examples/", import.meta.url))) {
+    assert(file.endsWith(".cyc") || readme.includes(`(examples/${file})`), `README.md has no ${file}`);
+    assert(editor.includes(`value="${file.replace(/\.\w+$/, "")}"`), `web/index.html has no ${file}`);
+  }
+});
+
 test("cycles are numbered from 1 up to the longest row", () => {
   const { columns, sections } = parse("pipe\n a IF ID\n b . IF ID");
   assert.deepEqual(columns.map((column) => column.label), ["1", "2", "3"]);
@@ -74,6 +83,11 @@ test("0 and 1 are levels, unless the row has another value", () => {
   };
   assert.equal(drawnTexts("0 1 1 x"), "a b c d s");
   assert.equal(drawnTexts("0 1 2 x"), "a b c d s 0 1 2");
+});
+
+test("a long title fits", () => {
+  const width = Number(/ width="(\d+)"/.exec(toSvg(`title ${"m".repeat(100)}\npipe\n a IF`))[1]);
+  assert(width >= 100 * 14 * 0.6, `the width is ${width}`);
 });
 
 test("a large diagram can be drawn", () => {

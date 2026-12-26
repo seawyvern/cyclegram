@@ -1,0 +1,153 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f3f5f7, #171b20);
+  --surface: light-dark(#ffffff, #20262d);
+  --ink: light-dark(#1f2933, #e3e8ed);
+  --border: light-dark(#cbd2d9, #3b444e);
+  --link: light-dark(#1d5fa8, #82b8f0);
+  --error: light-dark(#a32414, #ffb3a7);
+  --error-surface: light-dark(#fdecea, #45201b);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Some rules below set a display, which would show hidden elements. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+h1 {
+  margin: 0 8px 0 0;
+  font-size: 18px;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+}
+
+a {
+  color: var(--link);
+}
+
+header button,
+select {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--page);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+header button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  min-height: 0;
+}
+
+.source {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+}
+
+textarea {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  border: 0;
+  background: var(--surface);
+  color: inherit;
+  font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  resize: none;
+}
+
+textarea:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+
+#error {
+  padding: 8px 12px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: var(--error-surface);
+  color: var(--error);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.preview {
+  overflow: auto;
+  padding: 16px;
+}
+
+#preview {
+  display: block;
+}
+
+/* The picture is that of the last text without an error. */
+#preview.is-old {
+  opacity: 0.4;
+}
+
+#notice {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--page);
+}
+
+#notice:empty {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .source {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}

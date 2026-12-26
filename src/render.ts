@@ -2,6 +2,7 @@ import type { Arrow, Cell, Column, Diagram, Point, Row, SectionKind } from "./di
 import { escape, FONT_SIZE, INK, MUTED, num, text, textWidth } from "./svg.js";
 
 const MARGIN = 12;
+const TITLE_SIZE = 14;
 const TITLE_HEIGHT = 26;
 const HEADER_HEIGHT = 20;
 const HEADING_HEIGHT = 20;
@@ -74,7 +75,7 @@ export function render({ title, columns, sections, arrows }: Diagram): string {
 
   const colors = stageColors(placedRows);
   const drawnArrows = arrows.map((arrow) => drawArrow(arrow, spans, placedRows));
-  let right = Math.max(at(spans, spans.length - 1).right, MARGIN + textWidth(title));
+  let right = Math.max(at(spans, spans.length - 1).right, MARGIN + (textWidth(title) * TITLE_SIZE) / FONT_SIZE);
   for (const arrow of drawnArrows) {
     right = Math.max(right, arrow.right);
   }
@@ -88,7 +89,7 @@ export function render({ title, columns, sections, arrows }: Diagram): string {
     `<defs><marker id="cyclegram-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">` +
       `<path d="M0 0.5L8 4L0 7.5z" fill="${ARROW}"/></marker></defs>`,
     `<rect width="${width}" height="${height}" fill="#ffffff"/>`,
-    ...(title === "" ? [] : [text(MARGIN, MARGIN + FONT_SIZE / 2 + 1, title, `font-weight="bold" font-size="14"`)]),
+    ...(title === "" ? [] : [text(MARGIN, MARGIN + FONT_SIZE / 2 + 1, title, `font-weight="bold" font-size="${TITLE_SIZE}"`)]),
     ...drawGrid(spans, headerTop, bottom),
     ...headings,
     ...placedRows.flatMap((placed) => [

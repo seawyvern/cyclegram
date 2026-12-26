@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The page can only load its own files and send nothing, so diagrams stay in the browser. -->
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+    <title>Cyclegram</title>
+    <meta name="description" content="Draw pipeline diagrams and waveforms, on the same cycles, from readable text.">
+    <link rel="icon" href="web/icon.svg">
+    <link rel="stylesheet" href="web/style.css">
+    <script type="module" src="web/editor.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Cyclegram</h1>
+      <select id="examples" aria-label="Examples">
+        <option value="">Examples</option>
+        <option value="load_use">Load-use stall</option>
+        <option value="valid_ready">valid / ready</option>
+        <option value="fifo">FIFO</option>
+        <option value="cache_miss">Cache miss</option>
+        <option value="branch_mispredict">Branch misprediction</option>
+        <option value="out_of_order">Out-of-order execution</option>
+      </select>
+      <button id="copy-link" title="The link contains the whole diagram">Copy link</button>
+      <button id="save-svg">Save SVG</button>
+      <button id="save-png">Save PNG</button>
+      <nav>
+        <a href="https://github.com/seawyvern/cyclegram#format" target="_blank" rel="noopener">Format</a>
+        <a href="https://github.com/seawyvern/cyclegram" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <section class="source">
+        <textarea id="source" aria-label="Text of the diagram" aria-describedby="error" wrap="off" spellcheck="false"
+          autocapitalize="off" autocomplete="off" autofocus></textarea>
+        <button id="error" title="Go to the line" hidden></button>
+      </section>
+      <section class="preview">
+        <img id="preview" alt="The diagram">
+      </section>
+    </main>
+    <p id="notice" role="status"></p>
+    <noscript>Cyclegram needs JavaScript to draw.</noscript>
+  </body>
+</html>

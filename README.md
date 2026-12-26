@@ -20,6 +20,10 @@ lw.ME -> add@4 : forward
 
 ![A pipeline diagram above a waveform](examples/load_use.svg)
 
+**[Open the editor](https://seawyvern.github.io/cyclegram/)** to draw in the browser,
+with nothing to install. Your diagram is not sent anywhere: a link that you copy
+has the whole text in it.
+
 This is an early version: the format can still change, and it is not on npm yet.
 
 ## Use
@@ -122,6 +126,10 @@ the examples are:
 
 `npm test` runs the tests. `npm run examples` draws the examples again, which is
 needed after a change to how diagrams look.
+
+`npm run site` makes the editor, in `site`. It has to come from a server, such as
+`python3 -m http.server -d site`. Each push to `main` that passes the tests
+updates the one on GitHub Pages.
 
 ## License
 
