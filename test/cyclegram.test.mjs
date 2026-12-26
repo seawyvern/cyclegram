@@ -47,6 +47,7 @@ test("quotes make a label", () => {
   const row = rowOf('wave\n s "a # label" 0 # comment');
   assert.equal(row.label, "a # label");
   assert.equal(texts(row), "0");
+  assert.equal(rowOf('pipe\n a "->" IF').label, "->");
 });
 
 test("a cancelled stage keeps its name", () => {
@@ -63,12 +64,16 @@ test("arrows find a stage or a cycle", () => {
 test("labels are escaped", () => {
   const svg = toSvg('title <b> & "x"\npipe "<i>"\n a "<script>" <u>');
   assert.doesNotMatch(svg, /<(b|i|u|script)>/);
+  assert.match(toSvg("title a\u0001b\uffff\npipe\n a IF"), /<title>a\ufffdb\ufffd<\/title>/);
 });
 
 test("0 and 1 are levels, unless the row has another value", () => {
-  const valuesOf = (cells) => [...toSvg(`cycle a b c d\nwave\n s ${cells}`).matchAll(/>([^<>]+)<\/text>/g)].slice(4).map((match) => match[1]);
-  assert.deepEqual(valuesOf("0 1 1 x"), ["s"]);
-  assert.deepEqual(valuesOf("0 1 2 x"), ["s", "0", "1", "2"]);
+  const drawnTexts = (cells) => {
+    const svg = toSvg(`cycle a b c d\nwave\n s ${cells}`);
+    return [...svg.matchAll(/>([^<>]+)<\/text>/g)].map((match) => match[1]).join(" ");
+  };
+  assert.equal(drawnTexts("0 1 1 x"), "a b c d s");
+  assert.equal(drawnTexts("0 1 2 x"), "a b c d s 0 1 2");
 });
 
 test("a large diagram can be drawn", () => {
@@ -79,6 +84,10 @@ test("a large diagram can be drawn", () => {
 
 test("errors name the line", () => {
   assertError("", 1, /nothing to draw/);
+  assertError("cycle 1 2", 1, /nothing to draw/);
+  assertError("wave\n c clock", 1, /add a cycle line/);
+  assertError("title a\ntitle b", 2, /already a title/);
+  assertError('cycle "1" 2', 1, /cannot be in quotes/);
   assertError("a IF", 1, /after a pipe or a wave/);
   assertError("pipe\n a IF\n a ID", 3, /two rows/);
   assertError("pipe\n a", 2, /no cells/);
@@ -101,6 +110,7 @@ test("errors name the line", () => {
   assertError("cycle 1 ~ ~ 2\npipe\n a IF", 1, /between two/);
   assertError("cycle 1 2\npipe\n a IF ID EX", 3, /has 3 cells, but there are only 2/);
   assertError("cycle 1 ~ 9\npipe\n a IF ID EX", 3, /must be a ~/);
+  assertError("cycle 1 ~ 2 3\nwave\n s 0 ~*", 3, /is a ~/);
   assertError("cycle 1 2 9\npipe\n a IF ~ EX", 3, /is a ~/);
   assertError("cycle 1 2\nwave\n s 0", 3, /has 1 of the 2 cells/);
   assertError("pipe\n a IF ID\na.IF -> b.IF", 3, /no row "b"/);

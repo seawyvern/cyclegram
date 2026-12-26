@@ -42,7 +42,7 @@ From JavaScript or TypeScript, `toSvg(text)` returns the SVG. It throws a
 
 A row is a name and then one cell for each cycle, with spaces between them.
 How many spaces does not matter, so cells can be lined up. `#` at the start of a
-word starts a comment.
+word starts a comment, except in quotes.
 
 | Line | Meaning |
 |---|---|
@@ -53,10 +53,11 @@ word starts a comment.
 | `<name> "<label>" <cells>` | A row with a label to show instead of its name. |
 | `<from> -> <to> : <text>` | An arrow. The text is optional. |
 
-These first words, such as `cycle`, cannot name a row. A name cannot have a `.`
-or an `@` either, as the ends of an arrow are a row and a stage (`lw.ME`), or a
-row and a cycle (`lw@4`). The second is needed if the row is in that stage more
-than once.
+The ends of an arrow are a row and a stage or value (`lw.ME`), or a row and a
+cycle (`lw@4`). The second is needed if the row has that stage more than once.
+
+A row cannot be named `title`, `cycle`, `pipe` or `wave`, and its name cannot have
+a `.` or an `@`.
 
 Cells of a `pipe` row:
 
@@ -70,21 +71,21 @@ Cells of a `wave` row:
 
 | Cell | Meaning |
 |---|---|
-| `0` `1` | Low, high; a value if the row has any other value |
+| `0` `1` | Low, high; a value if the row has anything besides `0`, `1` and `x` |
 | `x` | Unknown |
 | any other word | A value; equal values next to each other are drawn as one |
 | `clock` | A clock, if it is the only cell |
+
+So `0 1 1 0` is a signal of one bit, and `0 1 2 3` a number. A number that is only
+ever 0 or 1 needs another way to write it, such as `0x0`.
 
 Cells of both:
 
 | Cell | Meaning |
 |---|---|
-| `~` | Needed where the cycle line has one |
+| `~` | Needed where the cycle line has one, unless the row has ended |
 | `EX*3` | `EX` 3 times |
 | `EX*` | `EX` up to the last cycle, also past a `~`; only at the end of a row |
-
-So `0 1 1 0` is a signal of one bit, and `0 1 2 3` a number. A number that is only
-ever 0 or 1 needs another way to write it, such as `0x0`.
 
 A `wave` row needs a cell for every cycle, so that a forgotten one is noticed. A
 `pipe` row can end early.
@@ -115,7 +116,7 @@ the examples are:
 | `EX` | Execute |
 | `ME` | Memory access |
 | `WB` | Write back |
-| `CM` | Commit: in the reorder buffer, until all older instructions have committed |
+| `CM` | Commit: in the reorder buffer, until it commits in program order |
 
 ## Development
 

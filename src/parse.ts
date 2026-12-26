@@ -23,12 +23,15 @@ interface Token {
 /** A row as it is written, before the number of columns is known. */
 interface RawRow {
   line: number;
+  /** What arrows call it. */
   id: string;
+  /** Counted through all the sections. */
   index: number;
   kind: SectionKind;
+  /** What it becomes. The cells are added when the columns are known. */
   row: Row;
-  cells: Cell[];
-  /** Whether the last cell repeats up to the last column. */
+  written: Cell[];
+  /** Whether the last written cell repeats up to the last column. */
   isFilled: boolean;
 }
 
@@ -41,7 +44,7 @@ interface RawArrow {
 }
 
 export function parse(source: string): Diagram {
-  let title = "";
+  let title: string | undefined;
   let columns: Column[] | undefined;
   const sections: Section[] = [];
   const rawRows = new Map<string, RawRow>();
@@ -56,12 +59,15 @@ export function parse(source: string): Diagram {
     if (first.isQuoted) {
       throw new CyclegramError(line, "a line cannot start with a quote");
     }
-    if (rest[0]?.text === "->") {
+    if (rest[0]?.text === "->" && !rest[0].isQuoted) {
       rawArrows.push(readArrow(first, rest.slice(1), line));
       return;
     }
     switch (first.text) {
       case "title":
+        if (title !== undefined) {
+          throw new CyclegramError(line, "there is already a title line");
+        }
         title = joinWords(rest);
         return;
       case "cycle":
@@ -87,6 +93,9 @@ export function parse(source: string): Diagram {
     rawRows.set(rawRow.id, rawRow);
   });
 
+  if (rawRows.size === 0) {
+    throw new CyclegramError(1, "there is nothing to draw");
+  }
   const allColumns = columns ?? numberColumns(rawRows.values());
   for (const rawRow of rawRows.values()) {
     if (!rawRow.row.isClock) {
@@ -94,7 +103,7 @@ export function parse(source: string): Diagram {
     }
   }
   const arrows = rawArrows.map((rawArrow) => resolveArrow(rawArrow, rawRows, allColumns));
-  return { title, columns: allColumns, sections, arrows };
+  return { title: title ?? "", columns: allColumns, sections, arrows };
 }
 
 /** Splits at spaces, except in quotes. A `#` at the start of a word starts a comment. */
@@ -136,7 +145,10 @@ function readColumns(tokens: Token[], line: number): Column[] {
     throw new CyclegramError(line, "the cycle line has no cycles");
   }
   const labels = new Set<string>();
-  return tokens.map(({ text }, index) => {
+  return tokens.map(({ text, isQuoted }, index) => {
+    if (isQuoted) {
+      throw new CyclegramError(line, "a cycle cannot be in quotes");
+    }
     const isGap = text === "~";
     if (isGap && (index === 0 || index === tokens.length - 1 || tokens[index - 1]?.text === "~")) {
       throw new CyclegramError(line, "a ~ must be between two cycles");
@@ -164,7 +176,7 @@ function readRow(id: string, rest: Token[], kind: SectionKind, index: number, li
   }
   const isClock = kind === "wave" && tokens.length === 1 && last.text === "clock";
   const isFilled = isRepeatedToEnd(last);
-  const cells = tokens.flatMap((token) => {
+  const written = tokens.flatMap((token) => {
     if (token.isQuoted) {
       throw new CyclegramError(line, "only the label of a row can be in quotes, not a cell");
     }
@@ -173,7 +185,8 @@ function readRow(id: string, rest: Token[], kind: SectionKind, index: number, li
     }
     return readCells(token.text, kind, line);
   });
-  return { line, id, index, kind, row: { label: label ?? id, isClock, cells: [] }, cells: isClock ? [] : cells, isFilled };
+  const row = { label: label ?? id, isClock, cells: [] };
+  return { line, id, index, kind, row, written: isClock ? [] : written, isFilled };
 }
 
 function isRepeatedToEnd({ text }: Token): boolean {
@@ -209,20 +222,20 @@ function readCell(text: string, kind: SectionKind): Cell {
 /** Numbers the cycles from 1, as many as the longest row has. */
 function numberColumns(rawRows: Iterable<RawRow>): Column[] {
   let length = 0;
-  for (const { cells, line } of rawRows) {
-    if (cells.some((cell) => cell.kind === "gap")) {
+  for (const { written, line } of rawRows) {
+    if (written.some((cell) => cell.kind === "gap")) {
       throw new CyclegramError(line, "a ~ needs a cycle line that has one in the same place");
     }
-    length = Math.max(length, cells.length);
+    length = Math.max(length, written.length);
   }
   if (length === 0) {
-    throw new CyclegramError(1, "there is nothing to draw");
+    throw new CyclegramError(1, "a clock does not tell how many cycles there are; add a cycle line");
   }
   return Array.from({ length }, (_, index) => ({ label: String(index + 1), isGap: false }));
 }
 
 /** Makes one cell for each column. */
-function placeCells({ cells: written, isFilled, id, kind, line }: RawRow, columns: Column[]): Cell[] {
+function placeCells({ written, isFilled, id, kind, line }: RawRow, columns: Column[]): Cell[] {
   if (written.length > columns.length) {
     throw new CyclegramError(line, `"${id}" has ${written.length} cells, but there are only ${columns.length} cycles`);
   }
@@ -232,12 +245,16 @@ function placeCells({ cells: written, isFilled, id, kind, line }: RawRow, column
       `"${id}" has ${written.length} of the ${columns.length} cells that it needs; end it with a * to repeat the last one`,
     );
   }
-  const filler: Cell = (isFilled ? written.at(-1) : undefined) ?? { kind: "empty" };
+  const last: Cell = written.at(-1) ?? { kind: "empty" };
   return columns.map((column, index) => {
-    const cell = written[index];
-    if (cell === undefined) {
-      return isFilled && column.isGap ? { kind: "gap" } : filler;
+    const isWritten = index < written.length;
+    if (!isWritten && !isFilled) {
+      return { kind: "empty" };
     }
+    if (!isWritten && column.isGap) {
+      return { kind: "gap" };
+    }
+    const cell = written[index] ?? last;
     if (column.isGap && cell.kind !== "gap") {
       throw new CyclegramError(line, `cell ${index + 1} of "${id}" must be a ~, as in the cycle line`);
     }
@@ -275,7 +292,8 @@ function resolvePoint(text: string, rawRows: Map<string, RawRow>, columns: Colum
   if (rawRow === undefined) {
     throw new CyclegramError(line, `there is no row "${id}"`);
   }
-  const { index: row, row: { cells } } = rawRow;
+  const row = rawRow.index;
+  const { cells } = rawRow.row;
   if (separator === "@") {
     const column = columns.findIndex((other) => !other.isGap && other.label === place);
     if (column === -1) {

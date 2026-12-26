@@ -20,6 +20,10 @@ const GAP_WIDTH = 26;
 const SLANT = 4;
 /** From the edge of a cell to where an arrow starts or ends. */
 const ARROW_INSET = 9;
+/** How far an arrow within a row goes over the cells. */
+const ARROW_RISE = 16;
+/** From the middle of an arrow to its label. */
+const ARROW_LABEL_GAP = 7;
 
 const GRID = "#e4e8ec";
 const ARROW = "#c2321f";
@@ -28,15 +32,14 @@ const UNKNOWN = "#d9dee3";
 /** For the stages, in the order in which they first appear. */
 const COLORS = ["#cfe3f7", "#fbe3b8", "#cdebd0", "#f6d0d3", "#ded5f3", "#c8ebea", "#f3d9ec", "#e6e3b4", "#d5dbe3", "#f8d5bd"];
 
-/** Where a column is. */
-interface Span {
+/** A column, and where it is. */
+interface Span extends Column {
   left: number;
   center: number;
   right: number;
-  isGap: boolean;
 }
 
-/** How a row is drawn: a bit has levels, and a bus has values. */
+/** How a row is drawn: a bit has levels, and a bus only has values. */
 type RowStyle = "pipe" | "clock" | "bit" | "bus";
 
 interface PlacedRow {
@@ -56,13 +59,13 @@ export function render({ title, columns, sections, arrows }: Diagram): string {
   const placedRows: PlacedRow[] = [];
   const spaces = spacesAbove(rows.length, arrows);
   let bottom = gridTop;
-  for (const { kind, heading, rows } of sections) {
+  for (const { kind, heading, rows: sectionRows } of sections) {
     bottom += SECTION_GAP;
     if (heading !== "") {
       headings.push(text(MARGIN, bottom + HEADING_HEIGHT / 2, heading, `font-weight="bold"`));
       bottom += HEADING_HEIGHT;
     }
-    for (const row of rows) {
+    for (const row of sectionRows) {
       const top = bottom + at(spaces, placedRows.length);
       placedRows.push({ row, style: rowStyle(row, kind), top });
       bottom = top + ROW_HEIGHT;
@@ -86,7 +89,7 @@ export function render({ title, columns, sections, arrows }: Diagram): string {
       `<path d="M0 0.5L8 4L0 7.5z" fill="${ARROW}"/></marker></defs>`,
     `<rect width="${width}" height="${height}" fill="#ffffff"/>`,
     ...(title === "" ? [] : [text(MARGIN, MARGIN + FONT_SIZE / 2 + 1, title, `font-weight="bold" font-size="14"`)]),
-    ...drawGrid(columns, spans, headerTop, bottom),
+    ...drawGrid(spans, headerTop, bottom),
     ...headings,
     ...placedRows.flatMap((placed) => [
       text(MARGIN, placed.top + ROW_HEIGHT / 2, placed.row.label),
@@ -107,7 +110,7 @@ function rowStyle(row: Row, kind: SectionKind): RowStyle {
   if (row.isClock) {
     return "clock";
   }
-  // Another value tells that the 0 and the 1 of the row are numbers too.
+  // With any other value in the row, its 0 and 1 are numbers too.
   const isBit = row.cells.every((cell) => cell.kind !== "value" || ["0", "1", "x"].includes(cell.text));
   return isBit ? "bit" : "bus";
 }
@@ -124,10 +127,10 @@ function placeColumns(columns: Column[], rows: Row[], start: number): Span[] {
   // All cycles have the same width, as they take the same time.
   const cellWidth = Math.max(MIN_CELL_WIDTH, Math.ceil(widest(texts) + 2 * CELL_PADDING));
   let right = start;
-  return columns.map(({ isGap }) => {
+  return columns.map((column) => {
     const left = right;
-    right += isGap ? GAP_WIDTH : cellWidth;
-    return { left, center: (left + right) / 2, right, isGap };
+    right += column.isGap ? GAP_WIDTH : cellWidth;
+    return { ...column, left, center: (left + right) / 2, right };
   });
 }
 
@@ -155,12 +158,12 @@ function stageColors(rows: PlacedRow[]): Map<string, string> {
   return colors;
 }
 
-function drawGrid(columns: Column[], spans: Span[], top: number, bottom: number): string[] {
+function drawGrid(spans: Span[], top: number, bottom: number): string[] {
   const edges = [at(spans, 0).left, ...spans.map((span) => span.right)];
   return [
     ...edges.map((x) => `<line x1="${num(x)}" y1="${top + HEADER_HEIGHT}" x2="${num(x)}" y2="${bottom}" stroke="${GRID}"/>`),
-    ...columns.flatMap(({ label, isGap }, index) =>
-      isGap ? [] : [text(at(spans, index).center, top + HEADER_HEIGHT / 2, label, `text-anchor="middle"`, MUTED)],
+    ...spans.flatMap(({ label, center, isGap }) =>
+      isGap ? [] : [text(center, top + HEADER_HEIGHT / 2, label, `text-anchor="middle"`, MUTED)],
     ),
   ];
 }
@@ -277,10 +280,9 @@ function drawArrow({ from, to, label }: Arrow, spans: Span[], rows: PlacedRow[])
   const x1 = isForward ? at(spans, to.column).left + ARROW_INSET : at(spans, to.column).right - ARROW_INSET;
   const y0 = anchorY(from, to.row > from.row, rows);
   const y1 = anchorY(to, to.row < from.row, rows);
-  // In a single row it goes over the cells.
-  const middle = from.row === to.row ? Math.min(y0, y1) - 16 : (y0 + y1) / 2;
+  const middle = from.row === to.row ? Math.min(y0, y1) - ARROW_RISE : (y0 + y1) / 2;
   const path = `M${num(x0)} ${y0}C${num(x0)} ${num(middle)} ${num(x1)} ${num(middle)} ${num(x1)} ${y1}`;
-  const labelX = (x0 + x1) / 2 + 7;
+  const labelX = (x0 + x1) / 2 + ARROW_LABEL_GAP;
   const style = `font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke"`;
   return {
     path: `<path d="${path}" fill="none" stroke="${ARROW}" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>`,

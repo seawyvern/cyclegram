@@ -23,9 +23,12 @@ export function text(x: number, y: number, content: string, attributes = "", fil
   return `<text x="${num(x)}" y="${num(baseline)}" fill="${fill}"${attributes && ` ${attributes}`}>${escape(content)}</text>`;
 }
 
+/** What XML does not allow, even if it is escaped. */
+const NOT_ALLOWED = /[^\t\n\r\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu;
+
 export function escape(content: string): string {
   return content
-    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "\ufffd")
+    .replace(NOT_ALLOWED, "\ufffd")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
