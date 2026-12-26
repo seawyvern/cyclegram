@@ -15,7 +15,7 @@ wave
   clk    clock
   stall  0  0  1  0*
 
-lw.ME -> add.EX : forward
+lw.ME -> add@4 : forward
 ```
 
 ![A pipeline diagram above a waveform](examples/load_use.svg)
@@ -90,10 +90,10 @@ the examples are:
 | Stage | Meaning |
 |---|---|
 | `IF` | Instruction fetch |
-| `ID` | Instruction decode |
+| `ID` | Instruction decode; without an `RR`, also register read |
 | `RN` | Register rename |
 | `IS` | Issue: in the issue queue, until it is selected to execute |
-| `RR` | Register read |
+| `RR` | Register read: collects the operands, from the registers or a bypass |
 | `EX` | Execute |
 | `ME` | Memory access |
 | `WB` | Write back |

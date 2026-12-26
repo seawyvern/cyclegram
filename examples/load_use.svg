@@ -61,6 +61,6 @@
 <path d="M126.2 205V187H145.2V205H164.2V187H183.2V205H202.2V187H221.2V205H240.2V187H259.2V205H278.2V187H297.2V205H316.2V187H335.2V205H354.2V187H373.2V205H392.2V187H411.2V205H430.2" fill="none" stroke="#1f2933" stroke-width="1.5"/>
 <text x="12" y="228.2" fill="#1f2933">stall</text>
 <path d="M126.2 233H202.2M202.2 233V215H240.2M240.2 215V233H430.2" fill="none" stroke="#1f2933" stroke-width="1.5"/>
-<path d="M269.2 92C269.2 106 287.2 106 287.2 120" fill="none" stroke="#c2321f" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>
-<text x="285.2" y="110.2" fill="#c2321f" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">forward</text>
+<path d="M269.2 92C269.2 106 269.2 106 269.2 120" fill="none" stroke="#c2321f" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>
+<text x="276.2" y="110.2" fill="#c2321f" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">forward</text>
 </svg>

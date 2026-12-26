@@ -11,4 +11,4 @@ wave
   wakeup   "wakeup x1"   0 0 0 0 0 0 1 0*
 
 wakeup@7 -> add@8
-div@9 -> add.EX : bypass
+div@9 -> add.RR : bypass

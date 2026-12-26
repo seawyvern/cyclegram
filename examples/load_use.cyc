@@ -9,4 +9,4 @@ wave
   clk    clock
   stall  0  0  1  0*
 
-lw.ME -> add.EX : forward
+lw.ME -> add@4 : forward
