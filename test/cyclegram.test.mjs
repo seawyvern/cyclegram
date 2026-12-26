@@ -33,6 +33,11 @@ test("cycles are numbered from 1 up to the longest row", () => {
   assert.equal(texts(sections[0].rows[0]), "IF ID empty");
 });
 
+test("a cell can be repeated a number of times", () => {
+  assert.equal(texts(rowOf("pipe\n a IF EX*3 .*2 WB")), "IF EX EX EX empty empty WB");
+  assert.equal(rowOf("pipe\n a ID!*2").cells[1].isCancelled, true);
+});
+
 test("the last cell can be repeated, but not into a gap", () => {
   assert.equal(texts(rowOf("cycle 1 2 3 4\nwave\n s 1 0*")), "1 0 0 0");
   assert.equal(texts(rowOf("cycle 1 2 ~ 9\nwave\n s 1 0*")), "1 0 gap 0");
@@ -84,6 +89,10 @@ test("errors name the line", () => {
   assertError("pipe a IF", 1, /heading/);
   assertError("pipe\n a.b IF", 2, /cannot name a row/);
   assertError("pipe\n a IF* ID", 2, /only the last cell/);
+  assertError("pipe\n a IF*0", 2, /1 to 10000 times/);
+  assertError("pipe\n a IF*999999999999", 2, /1 to 10000 times/);
+  assertError("cycle 1 2\npipe\n a IF*3", 3, /has 3 cells, but there are only 2/);
+  assertError("cycle 1 2 ~ 9\npipe\n a IF*4", 3, /must be a ~/);
   assertError("pipe\n a IF ~ ID", 2, /needs a cycle line/);
   assertError("cycle", 1, /no cycles/);
   assertError("cycle 1\ncycle 1", 2, /already/);

@@ -12,6 +12,9 @@ export class CyclegramError extends Error {
   }
 }
 
+/** More than this is a typing error, and could take all the memory. */
+const MAX_REPEATS = 10000;
+
 interface Token {
   text: string;
   isQuoted: boolean;
@@ -160,24 +163,34 @@ function readRow(id: string, rest: Token[], kind: SectionKind, index: number, li
     throw new CyclegramError(line, `"${id}" has no cells`);
   }
   const isClock = kind === "wave" && tokens.length === 1 && last.text === "clock";
-  const isFilled = isRepeated(last);
-  const cells = tokens.map((token) => {
+  const isFilled = isRepeatedToEnd(last);
+  const cells = tokens.flatMap((token) => {
     if (token.isQuoted) {
       throw new CyclegramError(line, "only the label of a row can be in quotes, not a cell");
     }
-    if (!isRepeated(token)) {
-      return readCell(token.text, kind);
+    if (isRepeatedToEnd(token) && token !== last) {
+      throw new CyclegramError(line, "only the last cell of a row can end with a * that has no number");
     }
-    if (token !== last) {
-      throw new CyclegramError(line, "only the last cell of a row can end with a *");
-    }
-    return readCell(token.text.slice(0, -1), kind);
+    return readCells(token.text, kind, line);
   });
   return { line, id, index, kind, row: { label: label ?? id, isClock, cells: [] }, cells: isClock ? [] : cells, isFilled };
 }
 
-function isRepeated({ text }: Token): boolean {
+function isRepeatedToEnd({ text }: Token): boolean {
   return text.length > 1 && text.endsWith("*");
+}
+
+/** Reads `EX`, `EX*3` or `EX*`, which is a single cell until the number of columns is known. */
+function readCells(text: string, kind: SectionKind, line: number): Cell[] {
+  const [, repeated, digits] = /^(.+)\*(\d*)$/.exec(text) ?? [];
+  if (repeated === undefined) {
+    return [readCell(text, kind)];
+  }
+  const count = digits ? Number(digits) : 1;
+  if (count < 1 || count > MAX_REPEATS) {
+    throw new CyclegramError(line, `"${text}" must repeat a cell 1 to ${MAX_REPEATS} times`);
+  }
+  return new Array<Cell>(count).fill(readCell(repeated, kind));
 }
 
 function readCell(text: string, kind: SectionKind): Cell {

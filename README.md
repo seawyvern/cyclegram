@@ -80,6 +80,7 @@ Cells of both:
 | Cell | Meaning |
 |---|---|
 | `~` | Needed where the cycle line has one |
+| `EX*3` | `EX` 3 times |
 | `EX*` | `EX` up to the last cycle, also past a `~`; only at the end of a row |
 
 So `0 1 1 0` is a signal of one bit, and `0 1 2 3` a number. A number that is only
