@@ -32,6 +32,9 @@ npm run build
 node dist/cli.js examples/load_use.cyc -o load_use.svg
 ```
 
+Without `-o`, the SVG goes to the standard output. With `-` as the file, the text
+comes from the standard input.
+
 From JavaScript or TypeScript, `toSvg(text)` returns the SVG. It throws a
 `CyclegramError`, which has the `line`, if the text is wrong.
 
@@ -44,30 +47,40 @@ word starts a comment.
 | Line | Meaning |
 |---|---|
 | `title <text>` | The title. |
-| `cycle 1 2 ~ 9` | The names of the cycles. A `~` stands for cycles that are left out; each row needs one in the same place. Without this line, cycles are numbered from 1. |
+| `cycle 1 2 ~ 9` | The names of the cycles. A `~` stands for cycles that are left out. Without this line, cycles are numbered from 1. |
 | `pipe` or `wave` | Starts a section, of which there can be any number. A heading can follow in quotes. |
 | `<name> <cells>` | A row. |
 | `<name> "<label>" <cells>` | A row with a label to show instead of its name. |
 | `<from> -> <to> : <text>` | An arrow. The text is optional. |
 
-The ends of an arrow are a row and a stage (`lw.ME`), or a row and a cycle
-(`lw@4`). The second is needed if the row is in that stage more than once.
+These first words, such as `cycle`, cannot name a row. A name cannot have a `.`
+or an `@` either, as the ends of an arrow are a row and a stage (`lw.ME`), or a
+row and a cycle (`lw@4`). The second is needed if the row is in that stage more
+than once.
 
-Cells:
+Cells of a `pipe` row:
 
-| Cell | In `pipe` | In `wave` |
-|---|---|---|
-| `.` | Nothing | Nothing |
-| `0` `1` `z` | A stage | Low, high, high impedance |
-| `x` | A stage | Unknown |
-| `EX!` | A stage that is cancelled | A value |
-| any other word | A stage | A value; equal values in a row are drawn as one |
-| `"a b"` | A stage with spaces | A value with spaces; `"0"` is a value, not a level |
-| `EX*3` | `EX` 3 times | The same |
-| `EX*` | `EX` up to the last cycle | The same |
+| Cell | Meaning |
+|---|---|
+| `EX`, or any other word | A stage |
+| `EX!` | A stage that is cancelled |
+| `.` | Nothing |
 
-A row whose only cell is `clock` is a clock. The first cell of a row can only be
-in quotes if the row has a label, as it would be taken for the label.
+Cells of a `wave` row:
+
+| Cell | Meaning |
+|---|---|
+| `0` `1` | Low, high |
+| `x` | Unknown |
+| any other word | A value; equal values next to each other are drawn as one |
+| `clock` | A clock, if it is the only cell |
+
+Cells of both:
+
+| Cell | Meaning |
+|---|---|
+| `~` | Needed where the cycle line has one |
+| `EX*` | `EX` up to the last cycle, also past a `~`; only at the end of a row |
 
 A `wave` row needs a cell for every cycle, so that a forgotten one is noticed. A
 `pipe` row can end early.

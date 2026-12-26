@@ -11,7 +11,6 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "tsc",
-    "check": "tsc --noEmit",
     "test": "npm run build && node --test test/*.test.mjs",
     "examples": "npm run build && for f in examples/*.cyc; do node dist/cli.js \"$f\" -o \"${f%.cyc}.svg\" || exit 1; done",
     "prepack": "npm run build"

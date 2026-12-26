@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { CyclegramError, parse, toSvg } from "../dist/index.js";
+import { CyclegramError, toSvg } from "../dist/index.js";
+import { parse } from "../dist/parse.js";
 
 const texts = (row) => row.cells.map((cell) => (cell.kind === "value" ? cell.text : cell.kind)).join(" ");
 const rowOf = (source) => parse(source).sections[0].rows[0];
@@ -32,15 +33,15 @@ test("cycles are numbered from 1 up to the longest row", () => {
   assert.equal(texts(sections[0].rows[0]), "IF ID empty");
 });
 
-test("a cell can be repeated", () => {
-  assert.equal(texts(rowOf("cycle 1 2 3 4 5\nwave\n s 1*2 0*")), "1 1 0 0 0");
+test("the last cell can be repeated, but not into a gap", () => {
+  assert.equal(texts(rowOf("cycle 1 2 3 4\nwave\n s 1 0*")), "1 0 0 0");
   assert.equal(texts(rowOf("cycle 1 2 ~ 9\nwave\n s 1 0*")), "1 0 gap 0");
 });
 
-test("quotes make a label, or a value that is not a level", () => {
-  const row = rowOf('wave\n s "a # label" "0" 0');
+test("quotes make a label", () => {
+  const row = rowOf('wave\n s "a # label" 0 # comment');
   assert.equal(row.label, "a # label");
-  assert.deepEqual(row.cells.map((cell) => cell.isLiteral), [true, false]);
+  assert.equal(texts(row), "0");
 });
 
 test("a cancelled stage keeps its name", () => {
@@ -59,32 +60,40 @@ test("labels are escaped", () => {
   assert.doesNotMatch(svg, /<(b|i|u|script)>/);
 });
 
+test("a large diagram can be drawn", () => {
+  const rows = Array.from({ length: 1000 }, (_, index) => ` i${index} ${". ".repeat(index)}IF ID EX WB`);
+  const arrows = rows.slice(1).map((_, index) => `i${index}.EX -> i${index + 1}.EX`);
+  assert.match(toSvg(["pipe", ...rows, ...arrows].join("\n")), /<\/svg>\n$/);
+});
+
 test("errors name the line", () => {
   assertError("", 1, /nothing to draw/);
   assertError("a IF", 1, /after a pipe or a wave/);
   assertError("pipe\n a IF\n a ID", 3, /two rows/);
   assertError("pipe\n a", 2, /no cells/);
-  assertError('pipe\n a "x', 2, /quote/);
+  assertError('pipe\n a "x"', 2, /no cells/);
+  assertError('pipe\n a "x', 2, /must be closed/);
+  assertError('pipe\n "a" IF', 2, /start with a quote/);
+  assertError('pipe\n a IF "ID"', 2, /not a cell/);
+  assertError("pipe a IF", 1, /heading/);
   assertError("pipe\n a.b IF", 2, /cannot name a row/);
   assertError("pipe\n a IF* ID", 2, /only the last cell/);
-  assertError("pipe\n a IF*0", 2, /repeat/);
-  assertError("pipe\n a IF*99999999", 2, /repeat/);
-  assertError("pipe\n a IF*1500 ID*1500", 2, /more than 2000/);
   assertError("pipe\n a IF ~ ID", 2, /needs a cycle line/);
+  assertError("cycle", 1, /no cycles/);
+  assertError("cycle 1\ncycle 1", 2, /already/);
   assertError("cycle 1 1\npipe\n a IF", 1, /twice/);
   assertError("cycle 1 ~\npipe\n a IF", 1, /between two/);
-  assertError("cycle 1 2\npipe\n a IF ID EX", 3, /more cells/);
-  assertError("cycle 1 2\npipe\n a IF*3", 3, /more cells/);
-  assertError("cycle 1 2\npipe\n a IF ID EX*", 3, /more cells/);
+  assertError("cycle 1 ~ ~ 2\npipe\n a IF", 1, /between two/);
+  assertError("cycle 1 2\npipe\n a IF ID EX", 3, /has 3 cells, but there are only 2/);
   assertError("cycle 1 ~ 9\npipe\n a IF ID EX", 3, /must be a ~/);
   assertError("cycle 1 2 9\npipe\n a IF ~ EX", 3, /is a ~/);
-  assertError("cycle 1 2\nwave\n s 0", 3, /has 1 cells.*end it with/);
-  assertError('cycle 1 2\nwave\n s "0" 1', 3, /"0" is taken for its label/);
+  assertError("cycle 1 2\nwave\n s 0", 3, /has 1 of the 2 cells/);
   assertError("pipe\n a IF ID\na.IF -> b.IF", 3, /no row "b"/);
   assertError("pipe\n a IF ID\na.IF -> a.EX", 3, /has no EX/);
   assertError("pipe\n a IF ID ID\na.IF -> a.ID", 3, /a@2, a@3/);
   assertError("pipe\n a IF ID\na.IF -> a@3", 3, /no cycle 3/);
   assertError("pipe\n a IF .\na.IF -> a@2", 3, /nothing in cycle 2/);
   assertError("pipe\n a IF ID\na.IF -> a.IF", 3, /another cell/);
+  assertError("pipe\n a IF ID\na -> a.IF", 3, /must be a row and a stage/);
   assertError("pipe\n a IF ID\na.IF -> a.ID forward", 3, /must look like/);
 });

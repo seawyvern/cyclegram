@@ -12,26 +12,23 @@ export interface Column {
   isGap: boolean;
 }
 
+export type SectionKind = "pipe" | "wave";
+
 export interface Section {
-  kind: "pipe" | "wave";
+  kind: SectionKind;
   heading: string;
   rows: Row[];
 }
 
 export interface Row {
-  /** What arrows call it. */
-  id: string;
   label: string;
   isClock: boolean;
-  /** One for each column. Empty for a clock. */
+  /** One for each column. None for a clock. */
   cells: Cell[];
 }
 
-export type Cell =
-  | { kind: "empty" }
-  | { kind: "gap" }
-  /** `isLiteral` if it was in quotes, so that "0" is a value and not a level. */
-  | { kind: "value"; text: string; isLiteral: boolean; isCancelled: boolean };
+/** A row of a wave has no empty cells. Only a stage can be cancelled. */
+export type Cell = { kind: "empty" } | { kind: "gap" } | { kind: "value"; text: string; isCancelled: boolean };
 
 export interface Arrow {
   from: Point;
