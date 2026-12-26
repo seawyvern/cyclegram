@@ -70,7 +70,7 @@ Cells of a `wave` row:
 
 | Cell | Meaning |
 |---|---|
-| `0` `1` | Low, high |
+| `0` `1` | Low, high; a value if the row has any other value |
 | `x` | Unknown |
 | any other word | A value; equal values next to each other are drawn as one |
 | `clock` | A clock, if it is the only cell |
@@ -81,6 +81,9 @@ Cells of both:
 |---|---|
 | `~` | Needed where the cycle line has one |
 | `EX*` | `EX` up to the last cycle, also past a `~`; only at the end of a row |
+
+So `0 1 1 0` is a signal of one bit, and `0 1 2 3` a number. A number that is only
+ever 0 or 1 needs another way to write it, such as `0x0`.
 
 A `wave` row needs a cell for every cycle, so that a forgotten one is noticed. A
 `pipe` row can end early.

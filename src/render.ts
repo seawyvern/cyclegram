@@ -1,4 +1,4 @@
-import type { Arrow, Cell, Column, Diagram, Point, Row } from "./diagram.js";
+import type { Arrow, Cell, Column, Diagram, Point, Row, SectionKind } from "./diagram.js";
 import { escape, FONT_SIZE, INK, MUTED, num, text, textWidth } from "./svg.js";
 
 const MARGIN = 12;
@@ -36,9 +36,12 @@ interface Span {
   isGap: boolean;
 }
 
+/** How a row is drawn: a bit has levels, and a bus has values. */
+type RowStyle = "pipe" | "clock" | "bit" | "bus";
+
 interface PlacedRow {
   row: Row;
-  isWave: boolean;
+  style: RowStyle;
   top: number;
 }
 
@@ -61,7 +64,7 @@ export function render({ title, columns, sections, arrows }: Diagram): string {
     }
     for (const row of rows) {
       const top = bottom + at(spaces, placedRows.length);
-      placedRows.push({ row, isWave: kind === "wave", top });
+      placedRows.push({ row, style: rowStyle(row, kind), top });
       bottom = top + ROW_HEIGHT;
     }
   }
@@ -85,9 +88,9 @@ export function render({ title, columns, sections, arrows }: Diagram): string {
     ...(title === "" ? [] : [text(MARGIN, MARGIN + FONT_SIZE / 2 + 1, title, `font-weight="bold" font-size="14"`)]),
     ...drawGrid(columns, spans, headerTop, bottom),
     ...headings,
-    ...placedRows.flatMap(({ row, isWave, top }) => [
-      text(MARGIN, top + ROW_HEIGHT / 2, row.label),
-      ...(row.isClock ? [drawClock(spans, top)] : isWave ? drawWave(row, spans, top) : drawPipe(row, spans, top, colors)),
+    ...placedRows.flatMap((placed) => [
+      text(MARGIN, placed.top + ROW_HEIGHT / 2, placed.row.label),
+      ...drawRow(placed, spans, colors),
     ]),
     ...drawGaps(spans, gridTop, bottom),
     ...drawnArrows.map((arrow) => arrow.path),
@@ -95,6 +98,18 @@ export function render({ title, columns, sections, arrows }: Diagram): string {
     `</svg>`,
     ``,
   ].join("\n");
+}
+
+function rowStyle(row: Row, kind: SectionKind): RowStyle {
+  if (kind === "pipe") {
+    return "pipe";
+  }
+  if (row.isClock) {
+    return "clock";
+  }
+  // Another value tells that the 0 and the 1 of the row are numbers too.
+  const isBit = row.cells.every((cell) => cell.kind !== "value" || ["0", "1", "x"].includes(cell.text));
+  return isBit ? "bit" : "bus";
 }
 
 function placeColumns(columns: Column[], rows: Row[], start: number): Span[] {
@@ -130,8 +145,8 @@ function spacesAbove(rowCount: number, arrows: Arrow[]): number[] {
 
 function stageColors(rows: PlacedRow[]): Map<string, string> {
   const colors = new Map<string, string>();
-  for (const { row, isWave } of rows) {
-    for (const cell of isWave ? [] : row.cells) {
+  for (const { row, style } of rows) {
+    for (const cell of style === "pipe" ? row.cells : []) {
       if (cell.kind === "value" && !colors.has(cell.text)) {
         colors.set(cell.text, at(COLORS, colors.size % COLORS.length));
       }
@@ -164,6 +179,18 @@ function drawGaps(spans: Span[], top: number, bottom: number): string[] {
     ]);
 }
 
+function drawRow({ row, style, top }: PlacedRow, spans: Span[], colors: Map<string, string>): string[] {
+  switch (style) {
+    case "pipe":
+      return drawPipe(row, spans, top, colors);
+    case "clock":
+      return [drawClock(spans, top)];
+    case "bit":
+    case "bus":
+      return drawWave(row, style, spans, top);
+  }
+}
+
 function drawPipe(row: Row, spans: Span[], top: number, colors: Map<string, string>): string[] {
   return spans.flatMap(({ left, center, right, isGap }, index) => {
     const cell = heldCell(row, index);
@@ -191,7 +218,7 @@ function drawClock(spans: Span[], top: number): string {
   return drawLine(`M${num(at(spans, 0).left)} ${low}${cycles.join("")}`);
 }
 
-function drawWave(row: Row, spans: Span[], top: number): string[] {
+function drawWave(row: Row, style: RowStyle, spans: Span[], top: number): string[] {
   const middle = top + ROW_HEIGHT / 2;
   const boxes: string[] = [];
   let line = "";
@@ -207,7 +234,7 @@ function drawWave(row: Row, spans: Span[], top: number): string[] {
     const held = spans.slice(start, end);
     const { left } = at(held, 0);
     const { right } = at(held, held.length - 1);
-    const y = levelY(value, top);
+    const y = style === "bit" ? levelY(value, top) : undefined;
     if (previousY !== undefined && (y !== undefined || previousY !== middle)) {
       line += `M${num(left)} ${previousY}V${y ?? middle}`;
     }
@@ -265,7 +292,7 @@ function drawArrow({ from, to, label }: Arrow, spans: Span[], rows: PlacedRow[])
 /** Where an arrow touches a cell: the level of a signal, or else the edge of the row. */
 function anchorY({ row, column }: Point, isBelow: boolean, rows: PlacedRow[]): number {
   const placed = at(rows, row);
-  const level = placed.isWave && !placed.row.isClock ? levelY(heldText(placed.row, column), placed.top) : undefined;
+  const level = placed.style === "bit" ? levelY(heldText(placed.row, column), placed.top) : undefined;
   return level ?? (isBelow ? placed.top + ROW_HEIGHT - ROW_PADDING : placed.top + ROW_PADDING);
 }
 

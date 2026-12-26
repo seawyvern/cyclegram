@@ -60,6 +60,12 @@ test("labels are escaped", () => {
   assert.doesNotMatch(svg, /<(b|i|u|script)>/);
 });
 
+test("0 and 1 are levels, unless the row has another value", () => {
+  const valuesOf = (cells) => [...toSvg(`cycle a b c d\nwave\n s ${cells}`).matchAll(/>([^<>]+)<\/text>/g)].slice(4).map((match) => match[1]);
+  assert.deepEqual(valuesOf("0 1 1 x"), ["s"]);
+  assert.deepEqual(valuesOf("0 1 2 x"), ["s", "0", "1", "2"]);
+});
+
 test("a large diagram can be drawn", () => {
   const rows = Array.from({ length: 1000 }, (_, index) => ` i${index} ${". ".repeat(index)}IF ID EX WB`);
   const arrows = rows.slice(1).map((_, index) => `i${index}.EX -> i${index + 1}.EX`);
