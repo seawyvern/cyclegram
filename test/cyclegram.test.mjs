@@ -37,6 +37,16 @@ test("the README and the editor have all the examples", () => {
   }
 });
 
+test("the links in the README open the examples as they are now", () => {
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  const folder = new URL("../examples/", import.meta.url);
+  for (const file of readdirSync(folder).filter((name) => name.endsWith(".cyc"))) {
+    const hash = toHash(readFileSync(new URL(file, folder), "utf8"));
+    const link = `[${file.replace(/\.cyc$/, "")}]: https://seawyvern.github.io/cyclegram/${hash}`;
+    assert(readme.split("\n").includes(link), `README.md needs this line:\n${link}`);
+  }
+});
+
 test("cycles are numbered from 1 up to the longest row", () => {
   const { columns, sections } = parse("pipe\n a IF ID\n b . IF ID");
   assert.deepEqual(columns.map((column) => column.label), ["1", "2", "3"]);

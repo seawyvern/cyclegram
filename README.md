@@ -1,7 +1,17 @@
 # <img src="web/icon.svg" alt="" width="32"> Cyclegram
 
-Draws pipeline diagrams and waveforms, on the same cycles, from text that is
-readable by itself.
+Draws pipeline diagrams and waveforms on one cycle axis, from plain text to SVG.
+
+**[Open the editor](https://seawyvern.github.io/cyclegram/)** to draw in the
+browser, with nothing to install.
+
+![Out-of-order execution: three instructions above the clock and a wakeup signal](examples/out_of_order.svg)
+
+[Text](examples/out_of_order.cyc) · [Edit this diagram][out_of_order]
+
+## How it looks as text
+
+Each cell is one cycle, for instructions and for signals. `0*` goes on to the end:
 
 ```
 title  Load-use stall in a 5-stage pipeline
@@ -20,10 +30,10 @@ lw.ME -> add@4 : forward
 
 ![A pipeline diagram above a waveform](examples/load_use.svg)
 
-**[Open the editor](https://seawyvern.github.io/cyclegram/)** to draw in the browser,
-with nothing to install. It opens and saves `.cyc` files, and saves pictures as SVG
-or PNG. Your diagram is not sent anywhere: a link that you copy has the whole text
-in it.
+[Text](examples/load_use.cyc) · [Edit this diagram][load_use]
+
+The editor opens and saves `.cyc` files, and saves pictures as SVG or PNG. Your
+diagram is not sent anywhere: a link that you copy has the whole text in it.
 
 This is an early version: the format can still change, and it is not on npm yet.
 
@@ -95,15 +105,14 @@ Cells of both:
 A `wave` row needs a cell for every cycle, so that a forgotten one is noticed. A
 `pipe` row can end early.
 
-## Examples
+## More examples
 
-| Text | Picture |
+| Diagram | Picture |
 |---|---|
-| [valid_ready.cyc](examples/valid_ready.cyc) | ![valid / ready handshake](examples/valid_ready.svg) |
-| [fifo.cyc](examples/fifo.cyc) | ![FIFO](examples/fifo.svg) |
-| [cache_miss.cyc](examples/cache_miss.cyc) | ![Cache miss](examples/cache_miss.svg) |
-| [branch_mispredict.cyc](examples/branch_mispredict.cyc) | ![Branch misprediction](examples/branch_mispredict.svg) |
-| [out_of_order.cyc](examples/out_of_order.cyc) | ![Out-of-order execution](examples/out_of_order.svg) |
+| [Text](examples/valid_ready.cyc) · [Edit][valid_ready] | ![valid / ready handshake](examples/valid_ready.svg) |
+| [Text](examples/fifo.cyc) · [Edit][fifo] | ![FIFO](examples/fifo.svg) |
+| [Text](examples/cache_miss.cyc) · [Edit][cache_miss] | ![Cache miss](examples/cache_miss.svg) |
+| [Text](examples/branch_mispredict.cyc) · [Edit][branch_mispredict] | ![Branch misprediction](examples/branch_mispredict.svg) |
 
 A stage that repeats is one that the instruction stays in, because it has to wait
 or because the work takes several cycles. It leaves after the last one.
@@ -135,3 +144,12 @@ updates the one on GitHub Pages.
 ## License
 
 MIT
+
+<!-- The links to the editor have the text of the example in them. npm test checks them. -->
+
+[load_use]: https://seawyvern.github.io/cyclegram/#text=dGl0bGUgIExvYWQtdXNlIHN0YWxsIGluIGEgNS1zdGFnZSBwaXBlbGluZQoKcGlwZQogIGx3ICAgICAibHcgIHgxLCAwKHgyKSIgICAgSUYgSUQgRVggTUUgV0IKICBhZGQgICAgImFkZCB4MywgeDEsIHg0IiAgIC4gIElGIElEIElEIEVYIE1FIFdCCiAgc3ViICAgICJzdWIgeDUsIHg2LCB4NyIgICAuICAuICBJRiBJRiBJRCBFWCBNRSBXQgoKd2F2ZQogIGNsayAgICBjbG9jawogIHN0YWxsICAwICAwICAxICAwKgoKbHcuTUUgLT4gYWRkQDQgOiBmb3J3YXJkCg
+[out_of_order]: https://seawyvern.github.io/cyclegram/#text=dGl0bGUgIE91dC1vZi1vcmRlciBleGVjdXRpb24gd2l0aCBhbiBpbi1vcmRlciBjb21taXQKCiMgYWRkIHN0YXlzIGluIElTIHVudGlsIHgxIGlzIHJlYWR5LCBzdWIgaW4gQ00gdW50aWwgdGhlIG9sZGVyIGluc3RydWN0aW9ucyBjb21taXQuCnBpcGUKICBkaXYgICAgImRpdiB4MSwgeDIsIHgzIiAgIElGIElEIFJOIElTIFJSIEVYIEVYIEVYIEVYIFdCIENNCiAgYWRkICAgICJhZGQgeDQsIHgxLCB4NSIgICBJRiBJRCBSTiBJUyo1IFJSIEVYIFdCIENNCiAgc3ViICAgICJzdWIgeDYsIHg3LCB4OCIgICBJRiBJRCBSTiBJUyBSUiBFWCBXQiBDTSBDTSBDTSBDTSBDTQoKd2F2ZQogIGNsayAgICAgIGNsb2NrCiAgd2FrZXVwICAgIndha2V1cCB4MSIgICAwKjYgMSAwKgoKd2FrZXVwQDcgLT4gYWRkQDgKZGl2QDkgLT4gYWRkLlJSIDogYnlwYXNzCg
+[valid_ready]: https://seawyvern.github.io/cyclegram/#text=dGl0bGUgIHZhbGlkIC8gcmVhZHkgaGFuZHNoYWtlCgp3YXZlCiAgY2xrICAgIGNsb2NrCiAgdmFsaWQgIDAgIDEgIDEgIDEgIDEgIDAKICByZWFkeSAgMSAgMCAgMSAgMSAgMSAgMQogIGRhdGEgICB4ICBBICBBICBCICBDICB4Cgp3YXZlICJUcmFuc2ZlcnMiCiAgZmlyZSAgICJmaXJlID0gdmFsaWQgJiByZWFkeSIgICAwICAwICAxICAxICAxICAwCg
+[fifo]: https://seawyvern.github.io/cyclegram/#text=dGl0bGUgIEEgRklGTyB3aXRoIDIgZW50cmllcwoKIyBjb3VudCBjaGFuZ2VzIGluIHRoZSBjeWNsZSBhZnRlciBhIHB1c2ggb3IgYSBwb3AsIGFuZCBzdGF5cyB0aGUgc2FtZSBhZnRlciBib3RoLgp3YXZlCiAgY2xrICAgIGNsb2NrCiAgcHVzaCAgIDEgIDEgIDAgIDEgIDAgIDAKICBwb3AgICAgMCAgMCAgMSAgMSAgMSAgMAogIGNvdW50ICAwICAxICAyICAxICAxICAwCiAgZnVsbCAgIDAgIDAgIDEgIDAgIDAgIDAKICBlbXB0eSAgMSAgMCAgMCAgMCAgMCAgMQoKcG9wQDMgLT4gY291bnRANCA6IC0xCg
+[cache_miss]: https://seawyvern.github.io/cyclegram/#text=dGl0bGUgIEEgbG9hZCB0aGF0IG1pc3NlcyBpbiB0aGUgZGF0YSBjYWNoZQpjeWNsZSAgMSAgMiAgMyAgNCAgNSAgfiAgMTA0ICAxMDUKCnBpcGUKICBsdyAgICAgICAgICJsdyAgeDEsIDAoeDIpIiAgICBJRiBJRCBFWCBNRSBNRSB-ICBNRSAgIFdCCgp3YXZlCiAgY2xrICAgICAgICBjbG9jawogIHJlcV92YWxpZCAgMCAgMCAgMCAgMSAgMCoKICByZXFfYWRkciAgIHggIHggIHggIEEgIHgqCiAgcnNwX3ZhbGlkICAwICAwICAwICAwICAwICB-ICAxICAgIDAqCiAgcnNwX2RhdGEgICB4ICB4ICB4ICB4ICB4ICB-ICBEICAgIHgqCgpyZXFfdmFsaWRANCAtPiByc3BfdmFsaWRAMTA0IDogMTAwIGN5Y2xlcwo
+[branch_mispredict]: https://seawyvern.github.io/cyclegram/#text=dGl0bGUgIEEgYnJhbmNoIHRoYXQgaXMgd3JvbmdseSBwcmVkaWN0ZWQgYXMgbm90IHRha2VuCgpwaXBlCiAgYmVxICAgICAgICJiZXEgeDEsIHgyLCB0YXJnZXQiICAgSUYgSUQgRVggIE1FIFdCCiAgd3JvbmcxICAgICJ3cm9uZyBwYXRoIDEiICAgICAgICAgLiAgSUYgSUQhCiAgd3JvbmcyICAgICJ3cm9uZyBwYXRoIDIiICAgICAgICAgLiAgLiAgSUYhCiAgdGFyZ2V0ICAgICJ0YXJnZXQ6IGFkZCAuLi4iICAgICAgLiAgLiAgLiAgIElGIElEIEVYIE1FIFdCCgp3YXZlCiAgY2xrICAgICAgIGNsb2NrCiAgcmVkaXJlY3QgIDAgIDAgIDEgIDAqCgpiZXEuRVggLT4gdGFyZ2V0LklGIDogcmVkaXJlY3QK
