@@ -93,6 +93,7 @@ A `wave` row needs a cell for every cycle, so that a forgotten one is noticed. A
 | Text | Picture |
 |---|---|
 | [valid_ready.cyc](examples/valid_ready.cyc) | ![valid / ready handshake](examples/valid_ready.svg) |
+| [fifo.cyc](examples/fifo.cyc) | ![FIFO](examples/fifo.svg) |
 | [cache_miss.cyc](examples/cache_miss.cyc) | ![Cache miss](examples/cache_miss.svg) |
 | [branch_mispredict.cyc](examples/branch_mispredict.cyc) | ![Branch misprediction](examples/branch_mispredict.svg) |
 | [out_of_order.cyc](examples/out_of_order.cyc) | ![Out-of-order execution](examples/out_of_order.svg) |

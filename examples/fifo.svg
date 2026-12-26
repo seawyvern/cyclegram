@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="301" height="268" viewBox="0 0 301 268" role="img" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">
+<title>A FIFO with 2 entries</title>
+<defs><marker id="cyclegram-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.5L8 4L0 7.5z" fill="#c2321f"/></marker></defs>
+<rect width="301" height="268" fill="#ffffff"/>
+<text x="12" y="23.2" fill="#1f2933" font-weight="bold" font-size="14">A FIFO with 2 entries</text>
+<line x1="60.5" y1="58" x2="60.5" y2="256" stroke="#e4e8ec"/>
+<line x1="98.5" y1="58" x2="98.5" y2="256" stroke="#e4e8ec"/>
+<line x1="136.5" y1="58" x2="136.5" y2="256" stroke="#e4e8ec"/>
+<line x1="174.5" y1="58" x2="174.5" y2="256" stroke="#e4e8ec"/>
+<line x1="212.5" y1="58" x2="212.5" y2="256" stroke="#e4e8ec"/>
+<line x1="250.5" y1="58" x2="250.5" y2="256" stroke="#e4e8ec"/>
+<line x1="288.5" y1="58" x2="288.5" y2="256" stroke="#e4e8ec"/>
+<text x="79.5" y="52.2" fill="#66727f" text-anchor="middle">1</text>
+<text x="117.5" y="52.2" fill="#66727f" text-anchor="middle">2</text>
+<text x="155.5" y="52.2" fill="#66727f" text-anchor="middle">3</text>
+<text x="193.5" y="52.2" fill="#66727f" text-anchor="middle">4</text>
+<text x="231.5" y="52.2" fill="#66727f" text-anchor="middle">5</text>
+<text x="269.5" y="52.2" fill="#66727f" text-anchor="middle">6</text>
+<text x="12" y="86.2" fill="#1f2933">clk</text>
+<path d="M60.5 91V73H79.5V91H98.5V73H117.5V91H136.5V73H155.5V91H174.5V73H193.5V91H212.5V73H231.5V91H250.5V73H269.5V91H288.5" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12" y="114.2" fill="#1f2933">push</text>
+<path d="M60.5 101H136.5M136.5 101V119H174.5M174.5 119V101H212.5M212.5 101V119H288.5" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12" y="142.2" fill="#1f2933">pop</text>
+<path d="M60.5 147H136.5M136.5 147V129H250.5M250.5 129V147H288.5" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12" y="190.2" fill="#1f2933">count</text>
+<path d="M60.5 186L64.5 177H94.5L98.5 186L94.5 195H64.5z" fill="#ffffff" stroke="#1f2933"/>
+<text x="79.5" y="190.2" fill="#1f2933" text-anchor="middle">0</text>
+<path d="M98.5 186L102.5 177H132.5L136.5 186L132.5 195H102.5z" fill="#ffffff" stroke="#1f2933"/>
+<text x="117.5" y="190.2" fill="#1f2933" text-anchor="middle">1</text>
+<path d="M136.5 186L140.5 177H170.5L174.5 186L170.5 195H140.5z" fill="#ffffff" stroke="#1f2933"/>
+<text x="155.5" y="190.2" fill="#1f2933" text-anchor="middle">2</text>
+<path d="M174.5 186L178.5 177H246.5L250.5 186L246.5 195H178.5z" fill="#ffffff" stroke="#1f2933"/>
+<text x="212.5" y="190.2" fill="#1f2933" text-anchor="middle">1</text>
+<path d="M250.5 186L254.5 177H284.5L288.5 186L284.5 195H254.5z" fill="#ffffff" stroke="#1f2933"/>
+<text x="269.5" y="190.2" fill="#1f2933" text-anchor="middle">0</text>
+<text x="12" y="218.2" fill="#1f2933">full</text>
+<path d="M60.5 223H136.5M136.5 223V205H174.5M174.5 205V223H288.5" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12" y="246.2" fill="#1f2933">empty</text>
+<path d="M60.5 233H98.5M98.5 233V251H250.5M250.5 251V233H288.5" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M165.5 129C165.5 152.5 183.5 152.5 183.5 176" fill="none" stroke="#c2321f" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>
+<text x="181.5" y="156.7" fill="#c2321f" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">-1</text>
+</svg>

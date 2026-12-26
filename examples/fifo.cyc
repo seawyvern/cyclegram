@@ -1,0 +1,12 @@
+title  A FIFO with 2 entries
+
+# count changes in the cycle after a push or a pop, and stays the same after both.
+wave
+  clk    clock
+  push   1  1  0  1  0  0
+  pop    0  0  1  1  1  0
+  count  0  1  2  1  1  0
+  full   0  0  1  0  0  0
+  empty  1  0  0  0  0  1
+
+pop@3 -> count@4 : -1
