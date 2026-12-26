@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="472" height="258" viewBox="0 0 472 258" role="img" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">
 <title>A branch that is wrongly predicted as not taken</title>
-<defs><marker id="cyclegram-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.5L8 4L0 7.5z" fill="#c2321f"/></marker></defs>
 <rect width="472" height="258" fill="#ffffff"/>
 <text x="12" y="23.2" fill="#1f2933" font-weight="bold" font-size="14">A branch that is wrongly predicted as not taken</text>
 <line x1="155.4" y1="58" x2="155.4" y2="246" stroke="#e4e8ec"/>
@@ -54,6 +53,6 @@
 <path d="M155.4 213V195H174.4V213H193.4V195H212.4V213H231.4V195H250.4V213H269.4V195H288.4V213H307.4V195H326.4V213H345.4V195H364.4V213H383.4V195H402.4V213H421.4V195H440.4V213H459.4" fill="none" stroke="#1f2933" stroke-width="1.5"/>
 <text x="12" y="236.2" fill="#1f2933">redirect</text>
 <path d="M155.4 241H231.4M231.4 241V223H269.4M269.4 223V241H459.4" fill="none" stroke="#1f2933" stroke-width="1.5"/>
-<path d="M260.4 92C260.4 124 278.4 124 278.4 156" fill="none" stroke="#c2321f" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>
+<path d="M260.4 92C260.4 120.69 274.86 123.66 277.86 147.02" fill="none" stroke="#c2321f" stroke-width="1.5"/><path d="M273.31 146.29L278.4 156L282.29 145.75z" fill="#c2321f"/>
 <text x="276.4" y="128.2" fill="#c2321f" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">redirect</text>
 </svg>

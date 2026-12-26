@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="595" height="250" viewBox="0 0 595 250" role="img" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">
 <title>Out-of-order execution with an in-order commit</title>
-<defs><marker id="cyclegram-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.5L8 4L0 7.5z" fill="#c2321f"/></marker></defs>
 <rect width="595" height="250" fill="#ffffff"/>
 <text x="12" y="23.2" fill="#1f2933" font-weight="bold" font-size="14">Out-of-order execution with an in-order commit</text>
 <line x1="126.2" y1="58" x2="126.2" y2="238" stroke="#e4e8ec"/>
@@ -105,7 +104,7 @@
 <path d="M126.2 205V187H145.2V205H164.2V187H183.2V205H202.2V187H221.2V205H240.2V187H259.2V205H278.2V187H297.2V205H316.2V187H335.2V205H354.2V187H373.2V205H392.2V187H411.2V205H430.2V187H449.2V205H468.2V187H487.2V205H506.2V187H525.2V205H544.2V187H563.2V205H582.2" fill="none" stroke="#1f2933" stroke-width="1.5"/>
 <text x="12" y="228.2" fill="#1f2933">wakeup x1</text>
 <path d="M126.2 233H354.2M354.2 233V215H392.2M392.2 215V233H582.2" fill="none" stroke="#1f2933" stroke-width="1.5"/>
-<path d="M383.2 215C383.2 177.5 401.2 177.5 401.2 140" fill="none" stroke="#c2321f" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>
-<path d="M459.2 92C459.2 106 459.2 106 459.2 120" fill="none" stroke="#c2321f" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>
+<path d="M383.2 215C383.2 180.77 398.2 177.78 400.81 148.99" fill="none" stroke="#c2321f" stroke-width="1.5"/><path d="M405.27 150.18L401.2 140L396.28 149.8z" fill="#c2321f"/>
+<path d="M459.2 92C459.2 102.13 459.2 104.93 459.2 111" fill="none" stroke="#c2321f" stroke-width="1.5"/><path d="M454.7 110L459.2 120L463.7 110z" fill="#c2321f"/>
 <text x="466.2" y="110.2" fill="#c2321f" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">bypass</text>
 </svg>

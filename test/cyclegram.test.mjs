@@ -102,6 +102,19 @@ test("a long title fits", () => {
   assert(width >= 100 * 14 * 0.6, `the width is ${width}`);
 });
 
+test("the head of an arrow is in line with the end of its curve", () => {
+  const svg = toSvg("pipe\n a A B C D E F G H\n b A B C D E F G H\na@1 -> b@1\na@1 -> b@2\na@1 -> b@8\nb@8 -> a@2\nb@2 -> b@5");
+  const arrows = [...svg.matchAll(/<path d="M[^"]*C([^"]*)"[^>]*\/><path d="M([^"]*)z"/g)];
+  assert.equal(arrows.length, 5);
+  for (const [, curve, head] of arrows) {
+    const [x, y] = curve.split(" ").slice(-2).map(Number);
+    const [leftX, leftY, tipX, tipY, rightX, rightY] = head.split(/[ L]/).map(Number);
+    // The line ends 1 into the head, which is 10 long, on the way from the middle of its base to its tip.
+    assert(Math.hypot(x - (leftX + rightX) / 2, y - (leftY + rightY) / 2) < 1.05, `${curve} / ${head}`);
+    assert(Math.abs(Math.hypot(x - tipX, y - tipY) - 9) < 0.05, `${curve} / ${head}`);
+  }
+});
+
 test("links can be read, also those that people already have", () => {
   assert.equal(fromHash("#text=cGlwZQogYSBJRiBJRAo"), "pipe\n a IF ID\n");
   const source = "title \u4e2d\u6587 \u{1f642} ?>~\n";

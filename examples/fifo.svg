@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="301" height="268" viewBox="0 0 301 268" role="img" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">
 <title>A FIFO with 2 entries</title>
-<defs><marker id="cyclegram-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.5L8 4L0 7.5z" fill="#c2321f"/></marker></defs>
 <rect width="301" height="268" fill="#ffffff"/>
 <text x="12" y="23.2" fill="#1f2933" font-weight="bold" font-size="14">A FIFO with 2 entries</text>
 <line x1="60.5" y1="58" x2="60.5" y2="256" stroke="#e4e8ec"/>
@@ -37,6 +36,6 @@
 <path d="M60.5 223H136.5M136.5 223V205H174.5M174.5 205V223H288.5" fill="none" stroke="#1f2933" stroke-width="1.5"/>
 <text x="12" y="246.2" fill="#1f2933">empty</text>
 <path d="M60.5 233H98.5M98.5 233V251H250.5M250.5 251V233H288.5" fill="none" stroke="#1f2933" stroke-width="1.5"/>
-<path d="M165.5 129C165.5 152.5 183.5 152.5 183.5 176" fill="none" stroke="#c2321f" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>
+<path d="M165.5 129C165.5 149.07 178.63 152 182.46 167.06" fill="none" stroke="#c2321f" stroke-width="1.5"/><path d="M177.87 166.59L183.5 176L186.81 165.55z" fill="#c2321f"/>
 <text x="181.5" y="156.7" fill="#c2321f" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">-1</text>
 </svg>

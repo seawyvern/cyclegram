@@ -25,6 +25,8 @@ const ARROW_INSET = 9;
 const ARROW_RISE = 16;
 /** From the middle of an arrow to its label. */
 const ARROW_LABEL_GAP = 7;
+const HEAD_LENGTH = 10;
+const HEAD_WIDTH = 9;
 
 const GRID = "#e4e8ec";
 const ARROW = "#c2321f";
@@ -86,8 +88,6 @@ export function render({ title, columns, sections, arrows }: Diagram): string {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img"` +
       ` font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="${FONT_SIZE}">`,
     `<title>${escape(title === "" ? "Timing diagram" : title)}</title>`,
-    `<defs><marker id="cyclegram-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">` +
-      `<path d="M0 0.5L8 4L0 7.5z" fill="${ARROW}"/></marker></defs>`,
     `<rect width="${width}" height="${height}" fill="#ffffff"/>`,
     ...(title === "" ? [] : [text(MARGIN, MARGIN + FONT_SIZE / 2 + 1, title, `font-weight="bold" font-size="${TITLE_SIZE}"`)]),
     ...drawGrid(spans, headerTop, bottom),
@@ -282,14 +282,71 @@ function drawArrow({ from, to, label }: Arrow, spans: Span[], rows: PlacedRow[])
   const y0 = anchorY(from, to.row > from.row, rows);
   const y1 = anchorY(to, to.row < from.row, rows);
   const middle = from.row === to.row ? Math.min(y0, y1) - ARROW_RISE : (y0 + y1) / 2;
-  const path = `M${num(x0)} ${y0}C${num(x0)} ${num(middle)} ${num(x1)} ${num(middle)} ${num(x1)} ${y1}`;
+  const curve: Curve = [[x0, y0], [x0, middle], [x1, middle], [x1, y1]];
   const labelX = (x0 + x1) / 2 + ARROW_LABEL_GAP;
   const style = `font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke"`;
   return {
-    path: `<path d="${path}" fill="none" stroke="${ARROW}" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>`,
+    path: drawCurve(curve),
     label: label === "" ? [] : [text(labelX, middle, label, style, ARROW)],
     right: label === "" ? 0 : labelX + textWidth(label),
   };
+}
+
+type Position = readonly [x: number, y: number];
+/** A cubic Bézier curve: its start, two control points and its end. */
+type Curve = readonly [Position, Position, Position, Position];
+
+/**
+ * Draws a curve with a head at its end. The head points from where the line
+ * enters it. A marker would point as the very end of the curve does, which
+ * differs if the curve still bends within the length of the head.
+ */
+function drawCurve(curve: Curve): string {
+  const [x, y] = curve[3];
+  // A bit into the head, so that no gap shows between them.
+  const line = cutCurve(curve, HEAD_LENGTH - 1);
+  const [lineX, lineY] = line[3];
+  const distance = Math.hypot(x - lineX, y - lineY);
+  const dx = (x - lineX) / distance;
+  const dy = (y - lineY) / distance;
+  const baseX = x - dx * HEAD_LENGTH;
+  const baseY = y - dy * HEAD_LENGTH;
+  const half = HEAD_WIDTH / 2;
+  const [start, control1, control2, end] = line.map((position) => position.map(num).join(" "));
+  return (
+    `<path d="M${start}C${control1} ${control2} ${end}" fill="none" stroke="${ARROW}" stroke-width="1.5"/>` +
+    `<path d="M${num(baseX - dy * half)} ${num(baseY + dx * half)}L${num(x)} ${num(y)}` +
+    `L${num(baseX + dy * half)} ${num(baseY - dx * half)}z" fill="${ARROW}"/>`
+  );
+}
+
+/** The part of a curve up to where it is `distance` away from its end. */
+function cutCurve(curve: Curve, distance: number): Curve {
+  const [endX, endY] = curve[3];
+  let low = 0;
+  let high = 1;
+  for (let step = 0; step < 20; ++step) {
+    const t = (low + high) / 2;
+    const [x, y] = startOfCurve(curve, t)[3];
+    if (Math.hypot(endX - x, endY - y) > distance) {
+      low = t;
+    } else {
+      high = t;
+    }
+  }
+  return startOfCurve(curve, low);
+}
+
+/** The part of a curve from 0 to `t`, by De Casteljau's algorithm. */
+function startOfCurve([a, b, c, d]: Curve, t: number): Curve {
+  const between = (from: Position, to: Position): Position => [
+    from[0] + (to[0] - from[0]) * t,
+    from[1] + (to[1] - from[1]) * t,
+  ];
+  const ab = between(a, b);
+  const bc = between(b, c);
+  const abc = between(ab, bc);
+  return [a, ab, abc, between(abc, between(bc, between(c, d)))];
 }
 
 /** Where an arrow touches a cell: the level of a signal, or else the edge of the row. */
