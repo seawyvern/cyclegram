@@ -64,6 +64,16 @@ test("the last cell can be repeated, but not into a gap", () => {
   assert.equal(texts(rowOf("cycle 1 2 ~ 9\nwave\n s 1 0*")), "1 0 gap 0");
 });
 
+test("a . makes a blank row, which arrows can pass", () => {
+  const { sections, arrows } = parse("pipe\n a IF ID\n . # comment\n b . IF\nwave\n .\n s 0 1\na.IF -> b.IF\nb.IF -> s.1");
+  assert.deepEqual(sections.map(({ rows }) => rows.map((row) => row.kind)), [["cells", "blank", "cells"], ["blank", "cells"]]);
+  assert.deepEqual(arrows.map(({ from, to }) => [from.row, to.row]), [[0, 2], [2, 4]]);
+
+  const height = (source) => Number(/ height="(\d+)"/.exec(toSvg(source))[1]);
+  assert.equal(height("pipe\n a IF\n .\n b IF") - height("pipe\n a IF\n b IF"), 28);
+  assert.equal(height("wave\n a 0\n .\n .") - height("wave\n a 0"), 56);
+});
+
 test("quotes make a label", () => {
   const row = rowOf('wave\n s "a # label" 0 # comment');
   assert.equal(row.label, "a # label");
@@ -145,6 +155,9 @@ test("errors name the line", () => {
   assertError('pipe\n a IF "ID"', 2, /not a cell/);
   assertError("pipe a IF", 1, /heading/);
   assertError("pipe\n a.b IF", 2, /cannot name a row/);
+  assertError(".\npipe\n a IF", 1, /after a pipe or a wave/);
+  assertError("pipe\n .", 1, /nothing to draw/);
+  assertError("pipe\n . IF ID", 2, /alone on its line/);
   assertError("pipe\n a IF* ID", 2, /only the last cell/);
   assertError("pipe\n a IF*0", 2, /1 to 10000 times/);
   assertError("pipe\n a IF*999999999999", 2, /1 to 10000 times/);

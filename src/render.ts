@@ -43,7 +43,7 @@ interface Span extends Column {
 }
 
 /** How a row is drawn: a bit has levels, and a bus only has values. */
-type RowStyle = "pipe" | "clock" | "bit" | "bus";
+type RowStyle = "blank" | "pipe" | "clock" | "bit" | "bus";
 
 interface PlacedRow {
   row: Row;
@@ -92,10 +92,7 @@ export function render({ title, columns, sections, arrows }: Diagram): string {
     ...(title === "" ? [] : [text(MARGIN, MARGIN + FONT_SIZE / 2 + 1, title, `font-weight="bold" font-size="${TITLE_SIZE}"`)]),
     ...drawGrid(spans, headerTop, bottom),
     ...headings,
-    ...placedRows.flatMap((placed) => [
-      text(MARGIN, placed.top + ROW_HEIGHT / 2, placed.row.label),
-      ...drawRow(placed, spans, colors),
-    ]),
+    ...placedRows.flatMap((placed) => drawRow(placed, spans, colors)),
     ...drawGaps(spans, gridTop, bottom),
     ...drawnArrows.map((arrow) => arrow.path),
     ...drawnArrows.flatMap((arrow) => arrow.label),
@@ -105,11 +102,11 @@ export function render({ title, columns, sections, arrows }: Diagram): string {
 }
 
 function rowStyle(row: Row, kind: SectionKind): RowStyle {
+  if (row.kind !== "cells") {
+    return row.kind;
+  }
   if (kind === "pipe") {
     return "pipe";
-  }
-  if (row.isClock) {
-    return "clock";
   }
   // With any other value in the row, its 0 and 1 are numbers too.
   const isBit = row.cells.every((cell) => cell.kind !== "value" || ["0", "1", "x"].includes(cell.text));
@@ -184,14 +181,17 @@ function drawGaps(spans: Span[], top: number, bottom: number): string[] {
 }
 
 function drawRow({ row, style, top }: PlacedRow, spans: Span[], colors: Map<string, string>): string[] {
+  const label = text(MARGIN, top + ROW_HEIGHT / 2, row.label);
   switch (style) {
+    case "blank":
+      return [];
     case "pipe":
-      return drawPipe(row, spans, top, colors);
+      return [label, ...drawPipe(row, spans, top, colors)];
     case "clock":
-      return [drawClock(spans, top)];
+      return [label, drawClock(spans, top)];
     case "bit":
     case "bus":
-      return drawWave(row, style, spans, top);
+      return [label, ...drawWave(row, style, spans, top)];
   }
 }
 

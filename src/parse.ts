@@ -49,6 +49,7 @@ export function parse(source: string): Diagram {
   const sections: Section[] = [];
   const rawRows = new Map<string, RawRow>();
   const rawArrows: RawArrow[] = [];
+  let rowCount = 0;
 
   source.split(/\r\n|\r|\n/).forEach((text, index) => {
     const line = index + 1;
@@ -85,10 +86,19 @@ export function parse(source: string): Diagram {
     if (section === undefined) {
       throw new CyclegramError(line, `"${first.text}" must come after a pipe or a wave line`);
     }
+    if (first.text === ".") {
+      if (rest.length > 0) {
+        throw new CyclegramError(line, "a . that makes a blank row must be alone on its line; a row starts with its name");
+      }
+      section.rows.push({ kind: "blank", label: "", cells: [] });
+      ++rowCount;
+      return;
+    }
     if (rawRows.has(first.text)) {
       throw new CyclegramError(line, `there are two rows named "${first.text}"`);
     }
-    const rawRow = readRow(first.text, rest, section.kind, rawRows.size, line);
+    const rawRow = readRow(first.text, rest, section.kind, rowCount, line);
+    ++rowCount;
     section.rows.push(rawRow.row);
     rawRows.set(rawRow.id, rawRow);
   });
@@ -98,7 +108,7 @@ export function parse(source: string): Diagram {
   }
   const allColumns = columns ?? numberColumns(rawRows.values());
   for (const rawRow of rawRows.values()) {
-    if (!rawRow.row.isClock) {
+    if (rawRow.row.kind === "cells") {
       rawRow.row.cells = placeCells(rawRow, allColumns);
     }
   }
@@ -185,7 +195,7 @@ function readRow(id: string, rest: Token[], kind: SectionKind, index: number, li
     }
     return readCells(token.text, kind, line);
   });
-  const row = { label: label ?? id, isClock, cells: [] };
+  const row: Row = { kind: isClock ? "clock" : "cells", label: label ?? id, cells: [] };
   return { line, id, index, kind, row, written: isClock ? [] : written, isFilled };
 }
 

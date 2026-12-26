@@ -66,6 +66,7 @@ word starts a comment, except in quotes.
 | `pipe` or `wave` | Starts a section, of which there can be any number. A heading can follow in quotes. |
 | `<name> <cells>` | A row. |
 | `<name> "<label>" <cells>` | A row with a label to show instead of its name. |
+| `.` | A blank row, to set rows apart. |
 | `<from> -> <to> : <text>` | An arrow. The text is optional. |
 
 The ends of an arrow are a row and a stage or value (`lw.ME`), or a row and a

@@ -21,9 +21,10 @@ export interface Section {
 }
 
 export interface Row {
+  /** A blank row only takes up space. */
+  kind: "cells" | "clock" | "blank";
   label: string;
-  isClock: boolean;
-  /** One for each column. None for a clock. */
+  /** One for each column. None for a clock or a blank row. */
   cells: Cell[];
 }
 
