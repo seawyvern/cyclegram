@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="359" height="250" viewBox="0 0 359 250" role="img" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">
+<title>valid / ready handshake</title>
+<defs><marker id="cyclegram-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.5L8 4L0 7.5z" fill="#c2321f"/></marker></defs>
+<rect width="359" height="250" fill="#ffffff"/>
+<text x="12" y="23.2" fill="#1f2933" font-weight="bold" font-size="14">valid / ready handshake</text>
+<line x1="118.9" y1="58" x2="118.9" y2="238" stroke="#e4e8ec"/>
+<line x1="156.9" y1="58" x2="156.9" y2="238" stroke="#e4e8ec"/>
+<line x1="194.9" y1="58" x2="194.9" y2="238" stroke="#e4e8ec"/>
+<line x1="232.9" y1="58" x2="232.9" y2="238" stroke="#e4e8ec"/>
+<line x1="270.9" y1="58" x2="270.9" y2="238" stroke="#e4e8ec"/>
+<line x1="308.9" y1="58" x2="308.9" y2="238" stroke="#e4e8ec"/>
+<line x1="346.9" y1="58" x2="346.9" y2="238" stroke="#e4e8ec"/>
+<text x="137.9" y="52.2" fill="#66727f" text-anchor="middle">1</text>
+<text x="175.9" y="52.2" fill="#66727f" text-anchor="middle">2</text>
+<text x="213.9" y="52.2" fill="#66727f" text-anchor="middle">3</text>
+<text x="251.9" y="52.2" fill="#66727f" text-anchor="middle">4</text>
+<text x="289.9" y="52.2" fill="#66727f" text-anchor="middle">5</text>
+<text x="327.9" y="52.2" fill="#66727f" text-anchor="middle">6</text>
+<text x="12" y="204.2" fill="#1f2933" font-weight="bold">Transfers</text>
+<text x="12" y="86.2" fill="#1f2933">clk</text>
+<path d="M118.9 91V73H137.9V91H156.9V73H175.9V91H194.9V73H213.9V91H232.9V73H251.9V91H270.9V73H289.9V91H308.9V73H327.9V91H346.9" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12" y="114.2" fill="#1f2933">valid</text>
+<path d="M118.9 119H156.9M156.9 119V101H308.9M308.9 101V119H346.9" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12" y="142.2" fill="#1f2933">ready</text>
+<path d="M118.9 129H156.9M156.9 129V147H194.9M194.9 147V129H346.9" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12" y="170.2" fill="#1f2933">data</text>
+<path d="M118.9 166L122.9 157H152.9L156.9 166L152.9 175H122.9z" fill="#d9dee3" stroke="#1f2933"/>
+<path d="M156.9 166L160.9 157H228.9L232.9 166L228.9 175H160.9z" fill="#ffffff" stroke="#1f2933"/>
+<text x="194.9" y="170.2" fill="#1f2933" text-anchor="middle">A</text>
+<path d="M232.9 166L236.9 157H266.9L270.9 166L266.9 175H236.9z" fill="#ffffff" stroke="#1f2933"/>
+<text x="251.9" y="170.2" fill="#1f2933" text-anchor="middle">B</text>
+<path d="M270.9 166L274.9 157H304.9L308.9 166L304.9 175H274.9z" fill="#ffffff" stroke="#1f2933"/>
+<text x="289.9" y="170.2" fill="#1f2933" text-anchor="middle">C</text>
+<path d="M308.9 166L312.9 157H342.9L346.9 166L342.9 175H312.9z" fill="#d9dee3" stroke="#1f2933"/>
+<text x="12" y="228.2" fill="#1f2933">valid &amp; ready</text>
+<path d="M118.9 233H194.9M194.9 233V215H308.9M308.9 215V233H346.9" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+</svg>

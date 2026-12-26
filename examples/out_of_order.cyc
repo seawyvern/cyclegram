@@ -1,0 +1,14 @@
+title  Out-of-order execution with an in-order commit
+
+# IQ waits in the issue queue, RB in the reorder buffer.
+pipe
+  div    "div x1, x2, x3"   IF ID RN IS EX EX EX EX WB CM
+  add    "add x4, x1, x5"   IF ID RN IQ IQ IQ IQ IS EX WB CM
+  sub    "sub x6, x7, x8"   IF ID RN IS EX WB RB RB RB RB CM
+
+wave
+  clk      clock
+  wakeup   "wakeup x1"   0 0 0 0 0 0 0 1 0*
+
+wakeup@8 -> add.IS
+div@8 -> add.EX : bypass

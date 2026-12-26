@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="507" height="314" viewBox="0 0 507 314" role="img" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">
+<title>A load that misses in a blocking data cache</title>
+<defs><marker id="cyclegram-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.5L8 4L0 7.5z" fill="#c2321f"/></marker></defs>
+<rect width="507" height="314" fill="#ffffff"/>
+<text x="12" y="23.2" fill="#1f2933" font-weight="bold" font-size="14">A load that misses in a blocking data cache</text>
+<line x1="126.2" y1="58" x2="126.2" y2="302" stroke="#e4e8ec"/>
+<line x1="164.2" y1="58" x2="164.2" y2="302" stroke="#e4e8ec"/>
+<line x1="202.2" y1="58" x2="202.2" y2="302" stroke="#e4e8ec"/>
+<line x1="240.2" y1="58" x2="240.2" y2="302" stroke="#e4e8ec"/>
+<line x1="278.2" y1="58" x2="278.2" y2="302" stroke="#e4e8ec"/>
+<line x1="316.2" y1="58" x2="316.2" y2="302" stroke="#e4e8ec"/>
+<line x1="342.2" y1="58" x2="342.2" y2="302" stroke="#e4e8ec"/>
+<line x1="380.2" y1="58" x2="380.2" y2="302" stroke="#e4e8ec"/>
+<line x1="418.2" y1="58" x2="418.2" y2="302" stroke="#e4e8ec"/>
+<line x1="456.2" y1="58" x2="456.2" y2="302" stroke="#e4e8ec"/>
+<line x1="494.2" y1="58" x2="494.2" y2="302" stroke="#e4e8ec"/>
+<text x="145.2" y="52.2" fill="#66727f" text-anchor="middle">1</text>
+<text x="183.2" y="52.2" fill="#66727f" text-anchor="middle">2</text>
+<text x="221.2" y="52.2" fill="#66727f" text-anchor="middle">3</text>
+<text x="259.2" y="52.2" fill="#66727f" text-anchor="middle">4</text>
+<text x="297.2" y="52.2" fill="#66727f" text-anchor="middle">5</text>
+<text x="361.2" y="52.2" fill="#66727f" text-anchor="middle">104</text>
+<text x="399.2" y="52.2" fill="#66727f" text-anchor="middle">105</text>
+<text x="437.2" y="52.2" fill="#66727f" text-anchor="middle">106</text>
+<text x="475.2" y="52.2" fill="#66727f" text-anchor="middle">107</text>
+<text x="12" y="86.2" fill="#1f2933">lw  x1, 0(x2)</text>
+<rect x="127.7" y="72" width="35" height="20" rx="3" fill="#cfe3f7" stroke="#66727f"/>
+<text x="145.2" y="86.2" fill="#1f2933" text-anchor="middle">IF</text>
+<rect x="165.7" y="72" width="35" height="20" rx="3" fill="#fbe3b8" stroke="#66727f"/>
+<text x="183.2" y="86.2" fill="#1f2933" text-anchor="middle">ID</text>
+<rect x="203.7" y="72" width="35" height="20" rx="3" fill="#cdebd0" stroke="#66727f"/>
+<text x="221.2" y="86.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="241.7" y="72" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="259.2" y="86.2" fill="#1f2933" text-anchor="middle">ME</text>
+<rect x="279.7" y="72" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="297.2" y="86.2" fill="#1f2933" text-anchor="middle">ME</text>
+<rect x="317.7" y="72" width="23" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<rect x="343.7" y="72" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="361.2" y="86.2" fill="#1f2933" text-anchor="middle">ME</text>
+<rect x="381.7" y="72" width="35" height="20" rx="3" fill="#ded5f3" stroke="#66727f"/>
+<text x="399.2" y="86.2" fill="#1f2933" text-anchor="middle">WB</text>
+<text x="12" y="114.2" fill="#1f2933">add x3, x4, x5</text>
+<rect x="165.7" y="100" width="35" height="20" rx="3" fill="#cfe3f7" stroke="#66727f"/>
+<text x="183.2" y="114.2" fill="#1f2933" text-anchor="middle">IF</text>
+<rect x="203.7" y="100" width="35" height="20" rx="3" fill="#fbe3b8" stroke="#66727f"/>
+<text x="221.2" y="114.2" fill="#1f2933" text-anchor="middle">ID</text>
+<rect x="241.7" y="100" width="35" height="20" rx="3" fill="#cdebd0" stroke="#66727f"/>
+<text x="259.2" y="114.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="279.7" y="100" width="35" height="20" rx="3" fill="#cdebd0" stroke="#66727f"/>
+<text x="297.2" y="114.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="317.7" y="100" width="23" height="20" rx="3" fill="#cdebd0" stroke="#66727f"/>
+<rect x="343.7" y="100" width="35" height="20" rx="3" fill="#cdebd0" stroke="#66727f"/>
+<text x="361.2" y="114.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="381.7" y="100" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="399.2" y="114.2" fill="#1f2933" text-anchor="middle">ME</text>
+<rect x="419.7" y="100" width="35" height="20" rx="3" fill="#ded5f3" stroke="#66727f"/>
+<text x="437.2" y="114.2" fill="#1f2933" text-anchor="middle">WB</text>
+<text x="12" y="142.2" fill="#1f2933">sub x6, x7, x8</text>
+<rect x="203.7" y="128" width="35" height="20" rx="3" fill="#cfe3f7" stroke="#66727f"/>
+<text x="221.2" y="142.2" fill="#1f2933" text-anchor="middle">IF</text>
+<rect x="241.7" y="128" width="35" height="20" rx="3" fill="#fbe3b8" stroke="#66727f"/>
+<text x="259.2" y="142.2" fill="#1f2933" text-anchor="middle">ID</text>
+<rect x="279.7" y="128" width="35" height="20" rx="3" fill="#fbe3b8" stroke="#66727f"/>
+<text x="297.2" y="142.2" fill="#1f2933" text-anchor="middle">ID</text>
+<rect x="317.7" y="128" width="23" height="20" rx="3" fill="#fbe3b8" stroke="#66727f"/>
+<rect x="343.7" y="128" width="35" height="20" rx="3" fill="#fbe3b8" stroke="#66727f"/>
+<text x="361.2" y="142.2" fill="#1f2933" text-anchor="middle">ID</text>
+<rect x="381.7" y="128" width="35" height="20" rx="3" fill="#cdebd0" stroke="#66727f"/>
+<text x="399.2" y="142.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="419.7" y="128" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="437.2" y="142.2" fill="#1f2933" text-anchor="middle">ME</text>
+<rect x="457.7" y="128" width="35" height="20" rx="3" fill="#ded5f3" stroke="#66727f"/>
+<text x="475.2" y="142.2" fill="#1f2933" text-anchor="middle">WB</text>
+<text x="12" y="180.2" fill="#1f2933">clk</text>
+<path d="M126.2 185V167H145.2V185H164.2V167H183.2V185H202.2V167H221.2V185H240.2V167H259.2V185H278.2V167H297.2V185H316.2H342.2V167H361.2V185H380.2V167H399.2V185H418.2V167H437.2V185H456.2V167H475.2V185H494.2" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12" y="208.2" fill="#1f2933">req_valid</text>
+<path d="M126.2 213H240.2M240.2 213V195H278.2M278.2 195V213H494.2" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12" y="236.2" fill="#1f2933">req_addr</text>
+<path d="M126.2 232L130.2 223H236.2L240.2 232L236.2 241H130.2z" fill="#d9dee3" stroke="#1f2933"/>
+<path d="M240.2 232L244.2 223H274.2L278.2 232L274.2 241H244.2z" fill="#ffffff" stroke="#1f2933"/>
+<text x="259.2" y="236.2" fill="#1f2933" text-anchor="middle">A</text>
+<path d="M278.2 232L282.2 223H490.2L494.2 232L490.2 241H282.2z" fill="#d9dee3" stroke="#1f2933"/>
+<text x="12" y="264.2" fill="#1f2933">rsp_valid</text>
+<path d="M126.2 269H342.2M342.2 269V251H380.2M380.2 251V269H494.2" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12" y="292.2" fill="#1f2933">rsp_data</text>
+<path d="M126.2 288L130.2 279H338.2L342.2 288L338.2 297H130.2z" fill="#d9dee3" stroke="#1f2933"/>
+<path d="M342.2 288L346.2 279H376.2L380.2 288L376.2 297H346.2z" fill="#ffffff" stroke="#1f2933"/>
+<text x="361.2" y="292.2" fill="#1f2933" text-anchor="middle">D</text>
+<path d="M380.2 288L384.2 279H490.2L494.2 288L490.2 297H384.2z" fill="#d9dee3" stroke="#1f2933"/>
+<path d="M329.2 58q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6" fill="none" stroke="#ffffff" stroke-width="7"/>
+<path d="M325.2 58q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6M333.2 58q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6q3 3 0 6t0 6" fill="none" stroke="#66727f"/>
+<path d="M269.2 195C269.2 223 351.2 223 351.2 251" fill="none" stroke="#c2321f" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>
+<text x="317.2" y="227.2" fill="#c2321f" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">100 cycles</text>
+</svg>

@@ -1,0 +1,13 @@
+title  A branch that is wrongly predicted as not taken
+
+pipe
+  beq       "beq x1, x2, target"   IF ID EX  ME WB
+  wrong1    "wrong path 1"         .  IF ID!
+  wrong2    "wrong path 2"         .  .  IF!
+  target    "target: add ..."      .  .  .   IF ID EX ME WB
+
+wave
+  clk       clock
+  redirect  0  0  1  0*
+
+beq.EX -> target.IF : redirect

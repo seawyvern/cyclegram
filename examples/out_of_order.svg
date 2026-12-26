@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="557" height="250" viewBox="0 0 557 250" role="img" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">
+<title>Out-of-order execution with an in-order commit</title>
+<defs><marker id="cyclegram-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.5L8 4L0 7.5z" fill="#c2321f"/></marker></defs>
+<rect width="557" height="250" fill="#ffffff"/>
+<text x="12" y="23.2" fill="#1f2933" font-weight="bold" font-size="14">Out-of-order execution with an in-order commit</text>
+<line x1="126.2" y1="58" x2="126.2" y2="238" stroke="#e4e8ec"/>
+<line x1="164.2" y1="58" x2="164.2" y2="238" stroke="#e4e8ec"/>
+<line x1="202.2" y1="58" x2="202.2" y2="238" stroke="#e4e8ec"/>
+<line x1="240.2" y1="58" x2="240.2" y2="238" stroke="#e4e8ec"/>
+<line x1="278.2" y1="58" x2="278.2" y2="238" stroke="#e4e8ec"/>
+<line x1="316.2" y1="58" x2="316.2" y2="238" stroke="#e4e8ec"/>
+<line x1="354.2" y1="58" x2="354.2" y2="238" stroke="#e4e8ec"/>
+<line x1="392.2" y1="58" x2="392.2" y2="238" stroke="#e4e8ec"/>
+<line x1="430.2" y1="58" x2="430.2" y2="238" stroke="#e4e8ec"/>
+<line x1="468.2" y1="58" x2="468.2" y2="238" stroke="#e4e8ec"/>
+<line x1="506.2" y1="58" x2="506.2" y2="238" stroke="#e4e8ec"/>
+<line x1="544.2" y1="58" x2="544.2" y2="238" stroke="#e4e8ec"/>
+<text x="145.2" y="52.2" fill="#66727f" text-anchor="middle">1</text>
+<text x="183.2" y="52.2" fill="#66727f" text-anchor="middle">2</text>
+<text x="221.2" y="52.2" fill="#66727f" text-anchor="middle">3</text>
+<text x="259.2" y="52.2" fill="#66727f" text-anchor="middle">4</text>
+<text x="297.2" y="52.2" fill="#66727f" text-anchor="middle">5</text>
+<text x="335.2" y="52.2" fill="#66727f" text-anchor="middle">6</text>
+<text x="373.2" y="52.2" fill="#66727f" text-anchor="middle">7</text>
+<text x="411.2" y="52.2" fill="#66727f" text-anchor="middle">8</text>
+<text x="449.2" y="52.2" fill="#66727f" text-anchor="middle">9</text>
+<text x="487.2" y="52.2" fill="#66727f" text-anchor="middle">10</text>
+<text x="525.2" y="52.2" fill="#66727f" text-anchor="middle">11</text>
+<text x="12" y="86.2" fill="#1f2933">div x1, x2, x3</text>
+<rect x="127.7" y="72" width="35" height="20" rx="3" fill="#cfe3f7" stroke="#66727f"/>
+<text x="145.2" y="86.2" fill="#1f2933" text-anchor="middle">IF</text>
+<rect x="165.7" y="72" width="35" height="20" rx="3" fill="#fbe3b8" stroke="#66727f"/>
+<text x="183.2" y="86.2" fill="#1f2933" text-anchor="middle">ID</text>
+<rect x="203.7" y="72" width="35" height="20" rx="3" fill="#cdebd0" stroke="#66727f"/>
+<text x="221.2" y="86.2" fill="#1f2933" text-anchor="middle">RN</text>
+<rect x="241.7" y="72" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="259.2" y="86.2" fill="#1f2933" text-anchor="middle">IS</text>
+<rect x="279.7" y="72" width="35" height="20" rx="3" fill="#ded5f3" stroke="#66727f"/>
+<text x="297.2" y="86.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="317.7" y="72" width="35" height="20" rx="3" fill="#ded5f3" stroke="#66727f"/>
+<text x="335.2" y="86.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="355.7" y="72" width="35" height="20" rx="3" fill="#ded5f3" stroke="#66727f"/>
+<text x="373.2" y="86.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="393.7" y="72" width="35" height="20" rx="3" fill="#ded5f3" stroke="#66727f"/>
+<text x="411.2" y="86.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="431.7" y="72" width="35" height="20" rx="3" fill="#c8ebea" stroke="#66727f"/>
+<text x="449.2" y="86.2" fill="#1f2933" text-anchor="middle">WB</text>
+<rect x="469.7" y="72" width="35" height="20" rx="3" fill="#f3d9ec" stroke="#66727f"/>
+<text x="487.2" y="86.2" fill="#1f2933" text-anchor="middle">CM</text>
+<text x="12" y="134.2" fill="#1f2933">add x4, x1, x5</text>
+<rect x="127.7" y="120" width="35" height="20" rx="3" fill="#cfe3f7" stroke="#66727f"/>
+<text x="145.2" y="134.2" fill="#1f2933" text-anchor="middle">IF</text>
+<rect x="165.7" y="120" width="35" height="20" rx="3" fill="#fbe3b8" stroke="#66727f"/>
+<text x="183.2" y="134.2" fill="#1f2933" text-anchor="middle">ID</text>
+<rect x="203.7" y="120" width="35" height="20" rx="3" fill="#cdebd0" stroke="#66727f"/>
+<text x="221.2" y="134.2" fill="#1f2933" text-anchor="middle">RN</text>
+<rect x="241.7" y="120" width="35" height="20" rx="3" fill="#e6e3b4" stroke="#66727f"/>
+<text x="259.2" y="134.2" fill="#1f2933" text-anchor="middle">IQ</text>
+<rect x="279.7" y="120" width="35" height="20" rx="3" fill="#e6e3b4" stroke="#66727f"/>
+<text x="297.2" y="134.2" fill="#1f2933" text-anchor="middle">IQ</text>
+<rect x="317.7" y="120" width="35" height="20" rx="3" fill="#e6e3b4" stroke="#66727f"/>
+<text x="335.2" y="134.2" fill="#1f2933" text-anchor="middle">IQ</text>
+<rect x="355.7" y="120" width="35" height="20" rx="3" fill="#e6e3b4" stroke="#66727f"/>
+<text x="373.2" y="134.2" fill="#1f2933" text-anchor="middle">IQ</text>
+<rect x="393.7" y="120" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="411.2" y="134.2" fill="#1f2933" text-anchor="middle">IS</text>
+<rect x="431.7" y="120" width="35" height="20" rx="3" fill="#ded5f3" stroke="#66727f"/>
+<text x="449.2" y="134.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="469.7" y="120" width="35" height="20" rx="3" fill="#c8ebea" stroke="#66727f"/>
+<text x="487.2" y="134.2" fill="#1f2933" text-anchor="middle">WB</text>
+<rect x="507.7" y="120" width="35" height="20" rx="3" fill="#f3d9ec" stroke="#66727f"/>
+<text x="525.2" y="134.2" fill="#1f2933" text-anchor="middle">CM</text>
+<text x="12" y="162.2" fill="#1f2933">sub x6, x7, x8</text>
+<rect x="127.7" y="148" width="35" height="20" rx="3" fill="#cfe3f7" stroke="#66727f"/>
+<text x="145.2" y="162.2" fill="#1f2933" text-anchor="middle">IF</text>
+<rect x="165.7" y="148" width="35" height="20" rx="3" fill="#fbe3b8" stroke="#66727f"/>
+<text x="183.2" y="162.2" fill="#1f2933" text-anchor="middle">ID</text>
+<rect x="203.7" y="148" width="35" height="20" rx="3" fill="#cdebd0" stroke="#66727f"/>
+<text x="221.2" y="162.2" fill="#1f2933" text-anchor="middle">RN</text>
+<rect x="241.7" y="148" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="259.2" y="162.2" fill="#1f2933" text-anchor="middle">IS</text>
+<rect x="279.7" y="148" width="35" height="20" rx="3" fill="#ded5f3" stroke="#66727f"/>
+<text x="297.2" y="162.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="317.7" y="148" width="35" height="20" rx="3" fill="#c8ebea" stroke="#66727f"/>
+<text x="335.2" y="162.2" fill="#1f2933" text-anchor="middle">WB</text>
+<rect x="355.7" y="148" width="35" height="20" rx="3" fill="#d5dbe3" stroke="#66727f"/>
+<text x="373.2" y="162.2" fill="#1f2933" text-anchor="middle">RB</text>
+<rect x="393.7" y="148" width="35" height="20" rx="3" fill="#d5dbe3" stroke="#66727f"/>
+<text x="411.2" y="162.2" fill="#1f2933" text-anchor="middle">RB</text>
+<rect x="431.7" y="148" width="35" height="20" rx="3" fill="#d5dbe3" stroke="#66727f"/>
+<text x="449.2" y="162.2" fill="#1f2933" text-anchor="middle">RB</text>
+<rect x="469.7" y="148" width="35" height="20" rx="3" fill="#d5dbe3" stroke="#66727f"/>
+<text x="487.2" y="162.2" fill="#1f2933" text-anchor="middle">RB</text>
+<rect x="507.7" y="148" width="35" height="20" rx="3" fill="#f3d9ec" stroke="#66727f"/>
+<text x="525.2" y="162.2" fill="#1f2933" text-anchor="middle">CM</text>
+<text x="12" y="200.2" fill="#1f2933">clk</text>
+<path d="M126.2 205V187H145.2V205H164.2V187H183.2V205H202.2V187H221.2V205H240.2V187H259.2V205H278.2V187H297.2V205H316.2V187H335.2V205H354.2V187H373.2V205H392.2V187H411.2V205H430.2V187H449.2V205H468.2V187H487.2V205H506.2V187H525.2V205H544.2" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12" y="228.2" fill="#1f2933">wakeup x1</text>
+<path d="M126.2 233H392.2M392.2 233V215H430.2M430.2 215V233H544.2" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M411.2 215C411.2 177.5 411.2 177.5 411.2 140" fill="none" stroke="#c2321f" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>
+<path d="M421.2 92C421.2 106 439.2 106 439.2 120" fill="none" stroke="#c2321f" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>
+<text x="437.2" y="110.2" fill="#c2321f" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">bypass</text>
+</svg>

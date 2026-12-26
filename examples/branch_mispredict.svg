@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="258" viewBox="0 0 472 258" role="img" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">
+<title>A branch that is wrongly predicted as not taken</title>
+<defs><marker id="cyclegram-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.5L8 4L0 7.5z" fill="#c2321f"/></marker></defs>
+<rect width="472" height="258" fill="#ffffff"/>
+<text x="12" y="23.2" fill="#1f2933" font-weight="bold" font-size="14">A branch that is wrongly predicted as not taken</text>
+<line x1="155.4" y1="58" x2="155.4" y2="246" stroke="#e4e8ec"/>
+<line x1="193.4" y1="58" x2="193.4" y2="246" stroke="#e4e8ec"/>
+<line x1="231.4" y1="58" x2="231.4" y2="246" stroke="#e4e8ec"/>
+<line x1="269.4" y1="58" x2="269.4" y2="246" stroke="#e4e8ec"/>
+<line x1="307.4" y1="58" x2="307.4" y2="246" stroke="#e4e8ec"/>
+<line x1="345.4" y1="58" x2="345.4" y2="246" stroke="#e4e8ec"/>
+<line x1="383.4" y1="58" x2="383.4" y2="246" stroke="#e4e8ec"/>
+<line x1="421.4" y1="58" x2="421.4" y2="246" stroke="#e4e8ec"/>
+<line x1="459.4" y1="58" x2="459.4" y2="246" stroke="#e4e8ec"/>
+<text x="174.4" y="52.2" fill="#66727f" text-anchor="middle">1</text>
+<text x="212.4" y="52.2" fill="#66727f" text-anchor="middle">2</text>
+<text x="250.4" y="52.2" fill="#66727f" text-anchor="middle">3</text>
+<text x="288.4" y="52.2" fill="#66727f" text-anchor="middle">4</text>
+<text x="326.4" y="52.2" fill="#66727f" text-anchor="middle">5</text>
+<text x="364.4" y="52.2" fill="#66727f" text-anchor="middle">6</text>
+<text x="402.4" y="52.2" fill="#66727f" text-anchor="middle">7</text>
+<text x="440.4" y="52.2" fill="#66727f" text-anchor="middle">8</text>
+<text x="12" y="86.2" fill="#1f2933">beq x1, x2, target</text>
+<rect x="156.9" y="72" width="35" height="20" rx="3" fill="#cfe3f7" stroke="#66727f"/>
+<text x="174.4" y="86.2" fill="#1f2933" text-anchor="middle">IF</text>
+<rect x="194.9" y="72" width="35" height="20" rx="3" fill="#fbe3b8" stroke="#66727f"/>
+<text x="212.4" y="86.2" fill="#1f2933" text-anchor="middle">ID</text>
+<rect x="232.9" y="72" width="35" height="20" rx="3" fill="#cdebd0" stroke="#66727f"/>
+<text x="250.4" y="86.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="270.9" y="72" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="288.4" y="86.2" fill="#1f2933" text-anchor="middle">ME</text>
+<rect x="308.9" y="72" width="35" height="20" rx="3" fill="#ded5f3" stroke="#66727f"/>
+<text x="326.4" y="86.2" fill="#1f2933" text-anchor="middle">WB</text>
+<text x="12" y="114.2" fill="#1f2933">wrong path 1</text>
+<rect x="194.9" y="100" width="35" height="20" rx="3" fill="#cfe3f7" stroke="#66727f"/>
+<text x="212.4" y="114.2" fill="#1f2933" text-anchor="middle">IF</text>
+<rect x="232.9" y="100" width="35" height="20" rx="3" fill="#eceff2" stroke="#66727f" stroke-dasharray="3 2"/>
+<text x="250.4" y="114.2" fill="#66727f" text-anchor="middle" text-decoration="line-through">ID</text>
+<text x="12" y="142.2" fill="#1f2933">wrong path 2</text>
+<rect x="232.9" y="128" width="35" height="20" rx="3" fill="#eceff2" stroke="#66727f" stroke-dasharray="3 2"/>
+<text x="250.4" y="142.2" fill="#66727f" text-anchor="middle" text-decoration="line-through">IF</text>
+<text x="12" y="170.2" fill="#1f2933">target: add ...</text>
+<rect x="270.9" y="156" width="35" height="20" rx="3" fill="#cfe3f7" stroke="#66727f"/>
+<text x="288.4" y="170.2" fill="#1f2933" text-anchor="middle">IF</text>
+<rect x="308.9" y="156" width="35" height="20" rx="3" fill="#fbe3b8" stroke="#66727f"/>
+<text x="326.4" y="170.2" fill="#1f2933" text-anchor="middle">ID</text>
+<rect x="346.9" y="156" width="35" height="20" rx="3" fill="#cdebd0" stroke="#66727f"/>
+<text x="364.4" y="170.2" fill="#1f2933" text-anchor="middle">EX</text>
+<rect x="384.9" y="156" width="35" height="20" rx="3" fill="#f6d0d3" stroke="#66727f"/>
+<text x="402.4" y="170.2" fill="#1f2933" text-anchor="middle">ME</text>
+<rect x="422.9" y="156" width="35" height="20" rx="3" fill="#ded5f3" stroke="#66727f"/>
+<text x="440.4" y="170.2" fill="#1f2933" text-anchor="middle">WB</text>
+<text x="12" y="208.2" fill="#1f2933">clk</text>
+<path d="M155.4 213V195H174.4V213H193.4V195H212.4V213H231.4V195H250.4V213H269.4V195H288.4V213H307.4V195H326.4V213H345.4V195H364.4V213H383.4V195H402.4V213H421.4V195H440.4V213H459.4" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12" y="236.2" fill="#1f2933">redirect</text>
+<path d="M155.4 241H231.4M231.4 241V223H269.4M269.4 223V241H459.4" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M260.4 92C260.4 124 278.4 124 278.4 156" fill="none" stroke="#c2321f" stroke-width="1.5" marker-end="url(#cyclegram-head)"/>
+<text x="276.4" y="128.2" fill="#c2321f" font-size="11" stroke="#ffffff" stroke-width="3" paint-order="stroke">redirect</text>
+</svg>

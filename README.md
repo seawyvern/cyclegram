@@ -1,0 +1,91 @@
+# Cyclegram
+
+Draws pipeline diagrams and waveforms, on the same cycles, from text that is
+readable by itself.
+
+```
+title  Load-use stall in a 5-stage pipeline
+
+pipe
+  lw     "lw  x1, 0(x2)"    IF ID EX ME WB
+  add    "add x3, x1, x4"   .  IF ID ID EX ME WB
+  sub    "sub x5, x6, x7"   .  .  IF IF ID EX ME WB
+
+wave
+  clk    clock
+  stall  0  0  1  0*
+
+lw.ME -> add.EX : forward
+```
+
+![A pipeline diagram above a waveform](examples/load_use.svg)
+
+This is an early version: the format can still change, and it is not on npm yet.
+
+## Use
+
+Needs Node.js 20 or later.
+
+```
+npm install
+npm run build
+node dist/cli.js examples/load_use.cyc -o load_use.svg
+```
+
+From JavaScript or TypeScript, `toSvg(text)` returns the SVG. It throws a
+`CyclegramError`, which has the `line`, if the text is wrong.
+
+## Format
+
+A row is a name and then one cell for each cycle, with spaces between them.
+How many spaces does not matter, so cells can be lined up. `#` at the start of a
+word starts a comment.
+
+| Line | Meaning |
+|---|---|
+| `title <text>` | The title. |
+| `cycle 1 2 ~ 9` | The names of the cycles. A `~` stands for cycles that are left out; each row needs one in the same place. Without this line, cycles are numbered from 1. |
+| `pipe` or `wave` | Starts a section, of which there can be any number. A heading can follow in quotes. |
+| `<name> <cells>` | A row. |
+| `<name> "<label>" <cells>` | A row with a label to show instead of its name. |
+| `<from> -> <to> : <text>` | An arrow. The text is optional. |
+
+The ends of an arrow are a row and a stage (`lw.ME`), or a row and a cycle
+(`lw@4`). The second is needed if the row is in that stage more than once.
+
+Cells:
+
+| Cell | In `pipe` | In `wave` |
+|---|---|---|
+| `.` | Nothing | Nothing |
+| `0` `1` `z` | A stage | Low, high, high impedance |
+| `x` | A stage | Unknown |
+| `EX!` | A stage that is cancelled | A value |
+| any other word | A stage | A value; equal values in a row are drawn as one |
+| `"a b"` | A stage with spaces | A value with spaces; `"0"` is a value, not a level |
+| `EX*3` | `EX` 3 times | The same |
+| `EX*` | `EX` up to the last cycle | The same |
+
+A row whose only cell is `clock` is a clock. The first cell of a row can only be
+in quotes if the row has a label, as it would be taken for the label.
+
+A `wave` row needs a cell for every cycle, so that a forgotten one is noticed. A
+`pipe` row can end early.
+
+## Examples
+
+| Text | Picture |
+|---|---|
+| [valid_ready.cyc](examples/valid_ready.cyc) | ![valid / ready handshake](examples/valid_ready.svg) |
+| [cache_miss.cyc](examples/cache_miss.cyc) | ![Cache miss](examples/cache_miss.svg) |
+| [branch_mispredict.cyc](examples/branch_mispredict.cyc) | ![Branch misprediction](examples/branch_mispredict.svg) |
+| [out_of_order.cyc](examples/out_of_order.cyc) | ![Out-of-order execution](examples/out_of_order.svg) |
+
+## Development
+
+`npm test` runs the tests. `npm run examples` draws the examples again, which is
+needed after a change to how diagrams look.
+
+## License
+
+MIT
