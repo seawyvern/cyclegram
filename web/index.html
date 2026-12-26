@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The page can only load its own files and send nothing, so diagrams stay in the browser. -->
+    <!-- The page can only connect to its own site, which has only files, so diagrams stay in the browser. -->
     <meta http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
     <title>Cyclegram</title>
@@ -14,7 +14,10 @@
   </head>
   <body>
     <header>
-      <h1>Cyclegram</h1>
+      <h1><img src="web/icon.svg" alt="" width="24" height="24">Cyclegram</h1>
+      <button id="create" title="Start with an empty diagram">Create</button>
+      <button id="open" title="Open a .cyc file">Open</button>
+      <input id="file" type="file" hidden>
       <select id="examples" aria-label="Examples">
         <option value="">Examples</option>
         <option value="load_use">Load-use stall</option>
@@ -25,6 +28,7 @@
         <option value="out_of_order">Out-of-order execution</option>
       </select>
       <button id="copy-link" title="The link contains the whole diagram">Copy link</button>
+      <button id="save-cyc" title="The text of the diagram">Save CYC</button>
       <button id="save-svg">Save SVG</button>
       <button id="save-png">Save PNG</button>
       <nav>
@@ -35,13 +39,14 @@
     <main>
       <section class="source">
         <textarea id="source" aria-label="Text of the diagram" aria-describedby="error" wrap="off" spellcheck="false"
-          autocapitalize="off" autocomplete="off" autofocus></textarea>
+          autocapitalize="off" autocomplete="off" autofocus
+          placeholder="pipe&#10;  lw   IF ID EX ME WB&#10;  add  .  IF ID EX ME WB"></textarea>
         <button id="error" title="Go to the line" hidden></button>
       </section>
       <div id="divider" role="separator" tabindex="0" aria-label="Size of the text" aria-valuemin="10" aria-valuemax="90"
         title="Drag to resize, double-click to reset"></div>
       <section class="preview">
-        <img id="preview" alt="The diagram">
+        <img id="preview" alt="The diagram" hidden>
       </section>
     </main>
     <p id="notice" role="status"></p>

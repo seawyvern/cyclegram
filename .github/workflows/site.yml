@@ -19,8 +19,7 @@ jobs:
           node-version: 20 # The oldest that package.json allows.
           cache: npm
       - run: npm ci
-      - run: npm test
-      - run: npm run site
+      - run: npm test # This also makes the site.
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

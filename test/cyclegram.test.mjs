@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { CyclegramError, toSvg } from "../dist/index.js";
 import { parse } from "../dist/parse.js";
+import { fromHash, toHash } from "../site/web/link.js";
 
 const texts = (row) => row.cells.map((cell) => (cell.kind === "value" ? cell.text : cell.kind)).join(" ");
 const rowOf = (source) => parse(source).sections[0].rows[0];
@@ -88,6 +89,15 @@ test("0 and 1 are levels, unless the row has another value", () => {
 test("a long title fits", () => {
   const width = Number(/ width="(\d+)"/.exec(toSvg(`title ${"m".repeat(100)}\npipe\n a IF`))[1]);
   assert(width >= 100 * 14 * 0.6, `the width is ${width}`);
+});
+
+test("links can be read, also those that people already have", () => {
+  assert.equal(fromHash("#text=cGlwZQogYSBJRiBJRAo"), "pipe\n a IF ID\n");
+  const source = "title \u4e2d\u6587 \u{1f642} ?>~\n";
+  assert.match(toHash(source), /^#text=[\w-]+$/);
+  assert.equal(fromHash(toHash(source)), source);
+  assert.equal(fromHash("#format"), undefined);
+  assert.throws(() => fromHash("#text=%%%"));
 });
 
 test("a large diagram can be drawn", () => {

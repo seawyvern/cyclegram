@@ -1,4 +1,4 @@
-# Cyclegram
+# <img src="web/icon.svg" alt="" width="32"> Cyclegram
 
 Draws pipeline diagrams and waveforms, on the same cycles, from text that is
 readable by itself.
@@ -21,8 +21,9 @@ lw.ME -> add@4 : forward
 ![A pipeline diagram above a waveform](examples/load_use.svg)
 
 **[Open the editor](https://seawyvern.github.io/cyclegram/)** to draw in the browser,
-with nothing to install. Your diagram is not sent anywhere: a link that you copy
-has the whole text in it.
+with nothing to install. It opens and saves `.cyc` files, and saves pictures as SVG
+or PNG. Your diagram is not sent anywhere: a link that you copy has the whole text
+in it.
 
 This is an early version: the format can still change, and it is not on npm yet.
 
@@ -124,7 +125,7 @@ the examples are:
 
 ## Development
 
-`npm test` runs the tests. `npm run examples` draws the examples again, which is
+`npm test` builds everything and runs the tests. `npm run examples` draws the examples again, which is
 needed after a change to how diagrams look.
 
 `npm run site` makes the editor, in `site`. It has to come from a server, such as

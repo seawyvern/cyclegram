@@ -1,10 +1,13 @@
 import { CyclegramError, toSvg } from "../src/index.js";
 import { makeMovable } from "./divider.js";
 import { fromHash, toHash } from "./link.js";
+import { readItem, writeItem } from "./storage.js";
 
 const FIRST_EXAMPLE = "load_use";
-/** The text is kept in the tab, so that it is still there after a reload. */
+const DEFAULT_NAME = "diagram";
+/** The text and its name are kept in the tab, so that they are still there after a reload. */
 const DRAFT_KEY = "cyclegram-draft";
+const NAME_KEY = "cyclegram-name";
 const PNG_SCALE = 2;
 const NOTICE_MS = 3000;
 
@@ -12,15 +15,18 @@ const source = find("source", HTMLTextAreaElement);
 const preview = find("preview", HTMLImageElement);
 const errorButton = find("error", HTMLButtonElement);
 const notice = find("notice", HTMLElement);
+const fileInput = find("file", HTMLInputElement);
 const examples = find("examples", HTMLSelectElement);
 const saveSvg = find("save-svg", HTMLButtonElement);
 const savePng = find("save-png", HTMLButtonElement);
 
-/** The picture of the last text without an error. */
+/** The picture of the last text without an error, or nothing if this diagram had none yet. */
 let svg = "";
 let errorLine = 1;
-/** The text as it was loaded, to tell whether replacing it loses changes. */
-let loadedText = "";
+/** The name for saved files, without the extension. */
+let fileName = DEFAULT_NAME;
+/** The text as it was last loaded or saved, to tell whether replacing it loses changes. */
+let savedText = "";
 let noticeTimer: number | undefined;
 
 function find<T extends HTMLElement>(id: string, type: new () => T): T {
@@ -31,26 +37,39 @@ function find<T extends HTMLElement>(id: string, type: new () => T): T {
   return element;
 }
 
+/** Shows the picture of the text, or what is wrong with the text. */
 function draw(): void {
-  let error: CyclegramError | undefined;
-  try {
-    svg = toSvg(source.value);
-    URL.revokeObjectURL(preview.src);
-    // As an image, so that nothing in a diagram from a link could run.
-    preview.src = URL.createObjectURL(svgBlob());
-  } catch (caught) {
-    if (!(caught instanceof CyclegramError)) {
-      throw caught;
-    }
-    error = caught;
+  const isEmpty = source.value.trim() === "";
+  const error = isEmpty ? undefined : updatePicture();
+  if (isEmpty) {
+    svg = "";
+  }
+  if (error !== undefined) {
     errorLine = error.line;
     errorButton.textContent = `Line ${error.line}: ${error.message}`;
   }
   const hasError = error !== undefined;
   errorButton.hidden = !hasError;
+  preview.hidden = svg === "";
   preview.classList.toggle("is-old", hasError);
-  saveSvg.disabled = hasError;
-  savePng.disabled = hasError;
+  saveSvg.disabled = hasError || isEmpty;
+  savePng.disabled = hasError || isEmpty;
+}
+
+/** Keeps the old picture and returns the error if the text is wrong. */
+function updatePicture(): CyclegramError | undefined {
+  try {
+    svg = toSvg(source.value);
+  } catch (error) {
+    if (error instanceof CyclegramError) {
+      return error;
+    }
+    throw error;
+  }
+  URL.revokeObjectURL(preview.src);
+  // As an image, so that nothing in a diagram from a link could run.
+  preview.src = URL.createObjectURL(svgBlob());
+  return undefined;
 }
 
 function svgBlob(): Blob {
@@ -65,33 +84,25 @@ function selectErrorLine(): void {
 }
 
 function keepDraft(): void {
-  try {
-    sessionStorage.setItem(DRAFT_KEY, source.value);
-  } catch {
-    // The browser does not allow it. Everything but a reload still works.
-  }
+  writeItem("sessionStorage", DRAFT_KEY, source.value);
+  writeItem("sessionStorage", NAME_KEY, fileName);
 }
 
-function readDraft(): string | null {
-  try {
-    return sessionStorage.getItem(DRAFT_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function load(text: string): void {
+function load(text: string, name: string): void {
   source.value = text;
+  fileName = name;
   // Not the text itself, as the browser changes the ends of lines.
-  loadedText = source.value;
+  savedText = source.value;
   source.setSelectionRange(0, 0);
   source.scrollTop = 0;
+  // Else an error would leave the picture of another diagram.
+  svg = "";
   keepDraft();
   draw();
 }
 
 function mayReplaceText(): boolean {
-  return source.value === loadedText || source.value.trim() === "" || confirm("Replace the diagram? Your changes will be lost.");
+  return source.value === savedText || source.value.trim() === "" || confirm("Replace the diagram? Your changes will be lost.");
 }
 
 async function loadExample(name: string): Promise<void> {
@@ -99,7 +110,27 @@ async function loadExample(name: string): Promise<void> {
   if (!response.ok) {
     throw new Error(`the example cannot be loaded (${response.status})`);
   }
-  load(await response.text());
+  load(await response.text(), name);
+}
+
+function createEmpty(): void {
+  if (mayReplaceText()) {
+    load("", DEFAULT_NAME);
+    source.focus();
+  }
+}
+
+async function openFile(file: File): Promise<void> {
+  const bytes = await file.arrayBuffer();
+  let text: string;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    throw new Error(`${file.name} is not a text file`);
+  }
+  if (mayReplaceText()) {
+    load(text, file.name.replace(/\.[^.]*$/, "") || DEFAULT_NAME);
+  }
 }
 
 /** Loads the diagram that the link to this page has. Returns whether there was one. */
@@ -118,7 +149,7 @@ function loadFromLink(): boolean {
   if (text === undefined || !mayReplaceText()) {
     return false;
   }
-  load(text);
+  load(text, DEFAULT_NAME);
   return true;
 }
 
@@ -169,6 +200,16 @@ source.addEventListener("input", () => {
   draw();
 });
 errorButton.addEventListener("click", selectErrorLine);
+find("create", HTMLButtonElement).addEventListener("click", createEmpty);
+find("open", HTMLButtonElement).addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files?.[0];
+  if (file !== undefined) {
+    openFile(file).catch(showFailure);
+  }
+  // Else opening the same file again would not be a change.
+  fileInput.value = "";
+});
 examples.addEventListener("change", () => {
   const name = examples.value;
   examples.value = "";
@@ -177,18 +218,24 @@ examples.addEventListener("change", () => {
   }
 });
 find("copy-link", HTMLButtonElement).addEventListener("click", () => void copyLink());
-saveSvg.addEventListener("click", () => save(svgBlob(), "diagram.svg"));
+find("save-cyc", HTMLButtonElement).addEventListener("click", () => {
+  save(new Blob([source.value], { type: "text/plain" }), `${fileName}.cyc`);
+  savedText = source.value;
+});
+saveSvg.addEventListener("click", () => save(svgBlob(), `${fileName}.svg`));
 savePng.addEventListener("click", () => {
-  toPng().then((png) => save(png, "diagram.png"), showFailure);
+  toPng().then((png) => save(png, `${fileName}.png`), showFailure);
 });
 addEventListener("hashchange", loadFromLink);
 makeMovable(find("divider", HTMLElement));
 
-if (!loadFromLink()) {
-  const draft = readDraft();
-  if (draft === null) {
-    loadExample(FIRST_EXAMPLE).catch(showFailure);
-  } else {
-    load(draft);
-  }
+// The draft comes first, so that a link asks before it replaces it.
+const draft = readItem("sessionStorage", DRAFT_KEY);
+if (draft !== null) {
+  load(draft, readItem("sessionStorage", NAME_KEY) ?? DEFAULT_NAME);
+  // It may have changes that were never saved.
+  savedText = "";
+}
+if (!loadFromLink() && draft === null) {
+  loadExample(FIRST_EXAMPLE).catch(showFailure);
 }

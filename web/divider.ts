@@ -1,3 +1,5 @@
+import { readItem, writeItem } from "./storage.js";
+
 const SPLIT_KEY = "cyclegram-split";
 /** In percent of the page, for the text. */
 const MIN_SPLIT = 10;
@@ -21,11 +23,22 @@ export function makeMovable(divider: HTMLElement): void {
       : ((y - divider.offsetHeight / 2 - box.top) / box.height) * 100;
   };
 
+  const currentSplit = (): number => {
+    const box = divider.getBoundingClientRect();
+    return splitAt((box.left + box.right) / 2, (box.top + box.bottom) / 2);
+  };
+
+  /** For screen readers. */
+  const describe = (): void => {
+    divider.ariaOrientation = isUpright() ? "vertical" : "horizontal";
+    divider.ariaValueNow = String(Math.round(currentSplit()));
+  };
+
   const setSplit = (split: number): void => {
     const limited = Math.min(MAX_SPLIT, Math.max(MIN_SPLIT, split));
     parent.style.setProperty("--split", `${limited}%`);
-    divider.ariaValueNow = String(Math.round(limited));
-    writeSplit(String(limited));
+    describe();
+    writeItem("localStorage", SPLIT_KEY, String(limited));
   };
 
   divider.addEventListener("pointerdown", (event) => {
@@ -40,36 +53,21 @@ export function makeMovable(divider: HTMLElement): void {
   });
   divider.addEventListener("dblclick", () => {
     parent.style.removeProperty("--split");
-    divider.ariaValueNow = null;
-    writeSplit("");
+    describe();
+    writeItem("localStorage", SPLIT_KEY, "");
   });
   divider.addEventListener("keydown", ({ key }) => {
     const [back, forward] = isUpright() ? ["ArrowLeft", "ArrowRight"] : ["ArrowUp", "ArrowDown"];
     if (key === back || key === forward) {
-      const box = divider.getBoundingClientRect();
-      const split = splitAt((box.left + box.right) / 2, (box.top + box.bottom) / 2);
-      setSplit(split + (key === back ? -KEY_STEP : KEY_STEP));
+      setSplit(currentSplit() + (key === back ? -KEY_STEP : KEY_STEP));
     }
   });
 
-  const saved = Number.parseFloat(readSplit());
+  const saved = Number.parseFloat(readItem("localStorage", SPLIT_KEY) ?? "");
   if (Number.isFinite(saved)) {
     setSplit(saved);
   }
-}
-
-function readSplit(): string {
-  try {
-    return localStorage.getItem(SPLIT_KEY) ?? "";
-  } catch {
-    return "";
-  }
-}
-
-function writeSplit(split: string): void {
-  try {
-    localStorage.setItem(SPLIT_KEY, split);
-  } catch {
-    // The browser does not allow it. The divider still moves.
-  }
+  describe();
+  // The page can become narrow, which puts the picture below the text.
+  addEventListener("resize", describe);
 }
