@@ -80,7 +80,7 @@ Cells of a `pipe` row:
 | Cell | Meaning |
 |---|---|
 | `EX`, or any other word | A stage |
-| `EX!` | A stage that is cancelled |
+| `EX!` | A stage that is cancelled, or whose work is thrown away |
 | `.` | Nothing |
 
 Cells of a `wave` row:
